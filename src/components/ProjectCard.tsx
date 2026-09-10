@@ -1,0 +1,112 @@
+import { Github, ArrowUpRight } from 'lucide-react';
+import { Project } from '../types';
+
+interface ProjectCardProps {
+  project: Project;
+  onSelect: (project: Project) => void;
+}
+
+export function ProjectCard({ project, onSelect }: ProjectCardProps) {
+  return (
+    <article
+      id={`project-card-${project.id}`}
+      className="group flex flex-col rounded-2xl bg-[#111927] border border-[#1E293B] hover:border-[#168FFF]/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#168FFF]/10 overflow-hidden"
+    >
+      {/* Visual Thumbnail */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#0E1420] border-b border-[#1E293B]">
+        <img
+          src={project.image}
+          alt={project.title}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+        />
+
+        {/* Subtle dark gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111927] via-transparent to-black/30" />
+        <div className="project-scanline absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#22D3EE]/80 to-transparent opacity-0 group-hover:opacity-100" aria-hidden="true" />
+
+        {/* Category badge */}
+        <div className="absolute top-3.5 left-3.5">
+          <span className="px-2.5 py-1 rounded-md bg-[#080B12]/85 backdrop-blur-md border border-[#1E293B] text-[11px] font-mono font-medium text-[#22D3EE]">
+            {project.category}
+          </span>
+        </div>
+
+        {/* Status indicator */}
+        <div className="absolute top-3.5 right-3.5 flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#080B12]/85 backdrop-blur-md border border-[#1E293B] text-[11px] font-mono text-[#94A3B8]">
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              project.status === 'Terminé' ? 'bg-emerald-400' : 'bg-amber-400'
+            }`}
+          />
+          <span>{project.status}</span>
+        </div>
+      </div>
+
+      {/* Card Content */}
+      <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
+        <div className="space-y-2.5">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-xl font-bold text-white group-hover:text-[#22D3EE] transition-colors leading-snug">
+              {project.title}
+            </h3>
+            <span className="shrink-0 text-xs font-mono text-[#94A3B8]/85 pt-1">
+              {project.date}
+            </span>
+          </div>
+
+          <p className="text-sm text-[#94A3B8] line-clamp-3 leading-relaxed">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="space-y-4 pt-2">
+          {/* Tech tags */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.slice(0, 5).map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-0.5 text-xs font-mono text-[#F8FAFC]/90 bg-[#0E1420] border border-[#1E293B] rounded"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.technologies.length > 5 && (
+              <span className="px-2 py-0.5 text-xs font-mono text-[#94A3B8] bg-[#0E1420] border border-[#1E293B] rounded">
+                +{project.technologies.length - 5}
+              </span>
+            )}
+          </div>
+
+          {/* Action Footer */}
+          <div className="pt-3 border-t border-[#1E293B]/70 flex items-center justify-between">
+            <button
+              onClick={() => onSelect(project)}
+              className="inline-flex items-center gap-1.5 rounded-md py-2 text-xs font-semibold text-[#168FFF] hover:text-[#22D3EE] transition-colors"
+              id={`view-details-${project.id}`}
+              aria-label={`Voir le projet : ${project.title}`}
+            >
+              <span>Voir le projet</span>
+              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true" />
+            </button>
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="flex h-10 w-10 items-center justify-center text-[#94A3B8] hover:text-white hover:bg-[#0E1420] rounded-md transition-colors"
+                title="Dépôt GitHub"
+                aria-label={`Code source GitHub de ${project.title}`}
+              >
+                <Github className="w-4 h-4" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}

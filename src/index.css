@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #080B12;
+    --bg-secondary: #0E1420;
+    --card-bg: #111927;
+    --blue-primary: #2563EB;
+    --blue-electric: #168FFF;
+    --accent-cyan: #22D3EE;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-color: #1E293B;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #080B12;
+    color: #F8FAFC;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Subtle circuit and engineering grid background */
+.bg-circuit-grid {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+}
+
+.bg-circuit-dots {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(34, 211, 238, 0.15) 1px, transparent 1px);
+}
+
+/* Glow effects */
+.glow-electric {
+  box-shadow: 0 0 25px -5px rgba(22, 143, 255, 0.28);
+}
+
+.glow-electric-subtle {
+  box-shadow: 0 4px 20px -2px rgba(22, 143, 255, 0.15);
+}
+
+.glow-cyan-subtle {
+  box-shadow: 0 4px 20px -2px rgba(34, 211, 238, 0.15);
+}
+
+/* Keyboard accessibility */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 3px;
+}
+
+/* Respect operating-system motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Premium motion layer — intentionally subtle and disabled by prefers-reduced-motion. */
+.bg-circuit-grid-animated {
+  animation: circuit-grid-drift 24s linear infinite;
+}
+
+.circuit-flow {
+  animation: circuit-signal-flow 3.8s linear infinite;
+}
+
+.circuit-flow-slow {
+  animation-duration: 5.4s;
+  animation-direction: reverse;
+}
+
+.project-scanline {
+  transform: translateY(-1px);
+  transition: opacity 220ms ease;
+}
+
+.group:hover .project-scanline {
+  animation: project-scan 1.6s ease-in-out infinite;
+}
+
+@keyframes circuit-grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 36px 36px, 36px 36px; }
+}
+
+@keyframes circuit-signal-flow {
+  to { stroke-dashoffset: -36; }
+}
+
+@keyframes project-scan {
+  0% { transform: translateY(0); opacity: 0; }
+  18% { opacity: 0.75; }
+  82% { opacity: 0.35; }
+  100% { transform: translateY(230px); opacity: 0; }
+}
