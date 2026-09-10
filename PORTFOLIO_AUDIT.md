@@ -22,7 +22,7 @@ Version V6 — septembre 2026.
 ## Contrôles finaux avant mise en ligne
 
 1. Vérifier les URL LinkedIn et GitHub.
-2. Remplacer l’aperçu web du CV par le PDF final si un téléchargement est souhaité.
+2. Vérifier après chaque mise à jour que l’aperçu web et le PDF officiel du CV restent cohérents.
 3. Définir le domaine puis ajouter canonical, og:url, og:image et sitemap.xml.
 4. Vérifier le formulaire de contact après déploiement HTTPS.
 5. Tester 360 px, 768 px, 1024 px et grand écran, ainsi que la navigation clavier.

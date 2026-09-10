@@ -1,8 +1,19 @@
 import { useRef } from 'react';
-import { X, Printer, Mail, MapPin, Cpu } from 'lucide-react';
+import {
+  BriefcaseBusiness,
+  Download,
+  ExternalLink,
+  GraduationCap,
+  Languages,
+  Mail,
+  MapPin,
+  Phone,
+  Target,
+  Wrench,
+  X,
+} from 'lucide-react';
 import { profileInfo } from '../data/journey';
-import { skillsData } from '../data/skills';
-import { projectsData } from '../data/projects';
+import { RESUME_FILE_NAME, RESUME_PDF_URL, resumeData } from '../data/resume';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ResumeModalProps {
@@ -29,125 +40,238 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         aria-modal="true"
         aria-labelledby="resume-modal-title"
         tabIndex={-1}
-        className="relative my-auto flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#168FFF]/50 bg-[#0E1420] shadow-2xl outline-none"
+        className="relative my-auto flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#168FFF]/50 bg-[#0E1420] shadow-2xl outline-none"
       >
-        <div className="flex items-center justify-between border-b border-[#1E293B] bg-[#080B12] px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between gap-3 border-b border-[#1E293B] bg-[#080B12] px-4 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#168FFF]" />
             <div className="min-w-0">
               <h2 id="resume-modal-title" className="truncate text-sm font-mono font-bold tracking-wider text-white">
-                APERÇU DU CV • ISMAILA TRAORE
+                CV • ISMAILA TRAORE
               </h2>
-              <p className="mt-0.5 text-[10px] font-mono text-[#94A3B8]">Version web synthétique</p>
+              <p className="mt-0.5 text-[10px] font-mono text-[#94A3B8]">
+                Alternance BUT 3 GEII ESE • septembre 2027 • 12 mois
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => window.print()}
-              className="flex items-center gap-1.5 rounded-lg border border-[#1E293B] bg-[#111927] px-3 py-1.5 text-xs font-mono text-[#F8FAFC] transition-colors hover:bg-[#1E293B]"
-              title="Imprimer cette synthèse"
+          <div className="flex shrink-0 items-center gap-2">
+            <a
+              href={RESUME_PDF_URL}
+              download={RESUME_FILE_NAME}
+              className="hidden items-center gap-1.5 rounded-lg bg-[#168FFF] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#168FFF]/90 sm:flex"
+              aria-label="Télécharger le CV au format PDF"
             >
-              <Printer className="h-3.5 w-3.5 text-[#168FFF]" aria-hidden="true" />
-              <span className="hidden sm:inline">Imprimer</span>
-            </button>
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              Télécharger PDF
+            </a>
             <button
               onClick={onClose}
               className="rounded-lg p-1.5 text-[#94A3B8] transition-colors hover:bg-[#111927] hover:text-white"
-              aria-label="Fermer l’aperçu du CV"
+              aria-label="Fermer le CV"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
-        <div className="space-y-8 overflow-y-auto bg-[#080B12]/60 p-6 text-[#F8FAFC] sm:p-10">
-          <header className="flex flex-col items-start justify-between gap-4 border-b border-[#1E293B] pb-6 sm:flex-row sm:items-end">
-            <div>
-              <h1 className="text-3xl font-extrabold tracking-tight text-white">
-                ISMAILA <span className="text-[#168FFF]">TRAORE</span>
-              </h1>
-              <p className="mt-1 text-base font-medium text-[#22D3EE] sm:text-lg">
-                Étudiant en 2e année de BUT GEII — parcours ESE
-              </p>
-              <p className="mt-1 text-xs font-mono text-[#A9B6C8]">
-                Électronique • systèmes embarqués • programmation • VHDL
-              </p>
-            </div>
-
-            <div className="space-y-1 text-xs font-mono text-[#A9B6C8]">
-              <div className="flex items-center gap-1.5">
-                <Mail className="h-3.5 w-3.5 text-[#168FFF]" aria-hidden="true" />
-                <a href={`mailto:${profileInfo.email}`} className="transition-colors hover:text-white">{profileInfo.email}</a>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
-                <span>France</span>
-              </div>
-            </div>
-          </header>
-
-          <section className="space-y-3" aria-labelledby="cv-formation">
-            <h3 id="cv-formation" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">FORMATION</h3>
-            <div className="grid gap-3">
-              <article className="rounded-xl border border-[#168FFF]/40 bg-[#111927] p-4">
-                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                  <div>
-                    <h4 className="text-sm font-bold text-white">BUT Génie Électrique et Informatique Industrielle — 2e année en cours</h4>
-                    <p className="text-xs font-mono text-[#22D3EE]">Parcours ESE — Électronique et Systèmes Embarqués</p>
-                    <p className="mt-1 text-xs text-[#A9B6C8]">IUT d’Évry Val d’Essonne</p>
-                  </div>
-                  <span className="text-xs font-mono text-[#A9B6C8]">2025–2027 • En cours</span>
+        <div className="overflow-y-auto bg-[#080B12]/60">
+          <div className="mx-auto max-w-4xl space-y-7 p-5 text-[#F8FAFC] sm:p-8 lg:p-10">
+            <header className="grid gap-5 border-b border-[#1E293B] pb-6 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div>
+                <p className="mb-2 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
+                  {resumeData.headline}
+                </p>
+                <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                  ISMAILA <span className="text-[#168FFF]">TRAORE</span>
+                </h1>
+                <p className="mt-2 text-sm font-medium leading-6 text-[#CBD5E1]">
+                  {resumeData.domains.join(' • ')}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-mono text-[#A9B6C8]">
+                  <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">{resumeData.rhythm}</span>
+                  <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">Mobilité : {resumeData.mobility}</span>
+                  <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">{resumeData.permit}</span>
                 </div>
-              </article>
-              <article className="rounded-xl border border-[#1E293B] bg-[#111927] p-4">
-                <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                  <div>
-                    <h4 className="text-sm font-bold text-white">1re année de BUT Génie Électrique et Informatique Industrielle</h4>
-                    <p className="text-xs text-[#A9B6C8]">IUT du Havre — année validée, 60 ECTS</p>
-                  </div>
-                  <span className="text-xs font-mono text-[#A9B6C8]">2024–2025 • Année validée</span>
+              </div>
+
+              <div className="space-y-1.5 text-xs font-mono text-[#A9B6C8]">
+                <a href={`tel:${resumeData.phone.replace(/\s/g, '')}`} className="flex items-center gap-2 transition-colors hover:text-white">
+                  <Phone className="h-3.5 w-3.5 text-[#168FFF]" aria-hidden="true" />
+                  {resumeData.phone}
+                </a>
+                <a href={`mailto:${profileInfo.email}`} className="flex items-center gap-2 transition-colors hover:text-white">
+                  <Mail className="h-3.5 w-3.5 text-[#168FFF]" aria-hidden="true" />
+                  {profileInfo.email}
+                </a>
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                  <span>{resumeData.location}</span>
                 </div>
-              </article>
-            </div>
-          </section>
+              </div>
+            </header>
 
-          <section className="space-y-3" aria-labelledby="cv-projects">
-            <h3 id="cv-projects" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">PROJETS SÉLECTIONNÉS</h3>
-            <div className="space-y-3">
-              {projectsData.map((project) => (
-                <article key={project.id} className="rounded-xl border border-[#1E293B] bg-[#111927] p-4">
-                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-                    <h4 className="text-sm font-bold text-white">{project.title}</h4>
-                    <span className="text-[11px] font-mono text-[#A9B6C8]">{project.technologies.slice(0, 4).join(' • ')}</span>
-                  </div>
-                  <p className="mt-1.5 text-xs leading-5 text-[#A9B6C8]">{project.description}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+            <section aria-labelledby="cv-profile">
+              <div className="mb-3 flex items-center gap-2">
+                <Target className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                <h3 id="cv-profile" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Profil</h3>
+              </div>
+              <p className="text-sm leading-7 text-[#CBD5E1]">{resumeData.profile}</p>
+            </section>
 
-          <section className="space-y-3" aria-labelledby="cv-skills">
-            <h3 id="cv-skills" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">COMPÉTENCES TECHNIQUES</h3>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {skillsData.map((category) => (
-                <article key={category.id} className="rounded-lg border border-[#1E293B] bg-[#111927] p-3">
-                  <h4 className="mb-1 text-xs font-bold text-[#22D3EE]">{category.title}</h4>
-                  <p className="text-[11px] leading-5 text-[#A9B6C8]">{category.skills.join(' • ')}</p>
-                </article>
-              ))}
-            </div>
-          </section>
+            <section aria-labelledby="cv-links">
+              <div className="mb-3 flex items-center gap-2">
+                <ExternalLink className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                <h3 id="cv-links" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Liens professionnels</h3>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <a
+                  href={resumeData.portfolio}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-[#1E293B] bg-[#111927] p-4 text-xs text-[#CBD5E1] transition-colors hover:border-[#168FFF]/60 hover:text-white"
+                >
+                  <span><strong className="text-white">Portfolio</strong><br /><span className="font-mono text-[11px] text-[#A9B6C8]">ismaila-traore.vercel.app</span></span>
+                  <ExternalLink className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                </a>
+                <a
+                  href={profileInfo.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-[#1E293B] bg-[#111927] p-4 text-xs text-[#CBD5E1] transition-colors hover:border-[#168FFF]/60 hover:text-white"
+                >
+                  <span><strong className="text-white">LinkedIn</strong><br /><span className="font-mono text-[11px] text-[#A9B6C8]">in/ismaila-traore-3658b72b9</span></span>
+                  <ExternalLink className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />
+                </a>
+              </div>
+            </section>
 
-          <section className="flex items-start gap-3 rounded-xl border border-[#168FFF]/40 bg-[#080B12] p-4" aria-labelledby="cv-objective">
-            <Cpu className="mt-0.5 h-5 w-5 shrink-0 text-[#168FFF]" aria-hidden="true" />
-            <div>
-              <h3 id="cv-objective" className="text-xs font-mono font-bold uppercase text-white">OBJECTIF</h3>
-              <p className="mt-1 text-xs leading-5 text-[#A9B6C8]">
-                Recherche d’une alternance à partir de septembre 2027 dans les domaines de l’électronique, de l’électrotechnique ou de l’informatique industrielle, avec un intérêt particulier pour les systèmes embarqués.
-              </p>
+            <section aria-labelledby="cv-skills">
+              <div className="mb-3 flex items-center gap-2">
+                <Wrench className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                <h3 id="cv-skills" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Compétences techniques</h3>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {resumeData.skills.map((skill) => (
+                  <article key={skill.label} className="rounded-xl border border-[#1E293B] bg-[#111927] p-4">
+                    <h4 className="text-xs font-bold text-[#22D3EE]">{skill.label}</h4>
+                    <p className="mt-1.5 text-xs leading-5 text-[#A9B6C8]">{skill.value}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section aria-labelledby="cv-experience">
+              <div className="mb-3 flex items-center gap-2">
+                <BriefcaseBusiness className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                <h3 id="cv-experience" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Expériences professionnelles</h3>
+              </div>
+              <div className="space-y-3">
+                {resumeData.experiences.map((experience) => (
+                  <article key={experience.company} className="rounded-xl border border-[#1E293B] bg-[#111927] p-4 sm:p-5">
+                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                      <div>
+                        <h4 className="text-sm font-bold text-white">{experience.company}</h4>
+                        <p className="mt-0.5 text-xs italic text-[#22D3EE]">{experience.role}</p>
+                      </div>
+                      <span className="text-[11px] font-mono text-[#A9B6C8]">{experience.date}</span>
+                    </div>
+                    <ul className="mt-3 space-y-1.5 text-xs leading-5 text-[#A9B6C8]">
+                      {experience.bullets.map((bullet) => (
+                        <li key={bullet} className="flex gap-2">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#168FFF]" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section aria-labelledby="cv-projects">
+              <div className="mb-3 flex items-center gap-2">
+                <Target className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                <h3 id="cv-projects" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Projets techniques du CV</h3>
+              </div>
+              <div className="grid gap-3 lg:grid-cols-3">
+                {resumeData.projects.map((project) => (
+                  <article key={project.title} className="rounded-xl border border-[#1E293B] bg-[#111927] p-4">
+                    <h4 className="text-sm font-bold leading-5 text-white">{project.title}</h4>
+                    <p className="mt-2 text-xs leading-5 text-[#A9B6C8]">{project.detail}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section aria-labelledby="cv-formation">
+              <div className="mb-3 flex items-center gap-2">
+                <GraduationCap className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                <h3 id="cv-formation" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Formation</h3>
+              </div>
+              <div className="space-y-3">
+                {resumeData.education.map((item) => (
+                  <article key={`${item.period}-${item.institution}`} className="grid gap-2 rounded-xl border border-[#1E293B] bg-[#111927] p-4 sm:grid-cols-[110px_1fr]">
+                    <span className="text-xs font-mono font-semibold text-[#22D3EE]">{item.period}</span>
+                    <div>
+                      <h4 className="text-sm font-bold text-white">{item.institution}</h4>
+                      <p className="mt-1 text-xs leading-5 text-[#A9B6C8]">{item.detail}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <div className="grid gap-3 md:grid-cols-2">
+              <section className="rounded-xl border border-[#1E293B] bg-[#111927] p-4" aria-labelledby="cv-languages">
+                <div className="mb-3 flex items-center gap-2">
+                  <Languages className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                  <h3 id="cv-languages" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Langues</h3>
+                </div>
+                <ul className="space-y-1.5 text-xs leading-5 text-[#A9B6C8]">
+                  {resumeData.languages.map((language) => <li key={language}>{language}</li>)}
+                </ul>
+              </section>
+
+              <section className="rounded-xl border border-[#1E293B] bg-[#111927] p-4" aria-labelledby="cv-interests">
+                <div className="mb-3 flex items-center gap-2">
+                  <Target className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
+                  <h3 id="cv-interests" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Centres d’intérêt</h3>
+                </div>
+                <ul className="space-y-1.5 text-xs leading-5 text-[#A9B6C8]">
+                  {resumeData.interests.map((interest) => <li key={interest}>{interest}</li>)}
+                </ul>
+              </section>
             </div>
-          </section>
+
+            <section className="rounded-2xl border border-[#168FFF]/40 bg-[#0E1420] p-4 sm:p-5" aria-label="Actions CV">
+              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                  <h3 className="text-sm font-bold text-white">CV officiel au format PDF</h3>
+                  <p className="mt-1 text-xs text-[#A9B6C8]">Version complète correspondant exactement au CV utilisé pour les candidatures.</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={RESUME_PDF_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-[#168FFF]/50 bg-[#111927] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#168FFF]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 text-[#22D3EE]" aria-hidden="true" />
+                    Ouvrir le PDF
+                  </a>
+                  <a
+                    href={RESUME_PDF_URL}
+                    download={RESUME_FILE_NAME}
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#168FFF] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#168FFF]/90"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    Télécharger le CV
+                  </a>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>

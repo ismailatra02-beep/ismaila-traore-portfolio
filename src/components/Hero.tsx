@@ -152,7 +152,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               className="pt-2 flex items-center gap-2 text-xs font-mono text-[#94A3B8]"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Recherche d’une alternance à partir de septembre 2027</span>
+              <span>Recherche d’une alternance BUT 3 à partir de septembre 2027 • 12 mois</span>
             </motion.div>
           </div>
 

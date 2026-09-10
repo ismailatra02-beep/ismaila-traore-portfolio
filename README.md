@@ -13,12 +13,17 @@ Le serveur de développement écoute sur `http://localhost:3000`.
 
 ## Vérifications avant publication
 
-- Vérifier les URL LinkedIn et GitHub dans `src/data/journey.ts`.
-- Remplacer l’aperçu web du CV par le PDF final si un téléchargement public est souhaité.
+- Les URL LinkedIn et GitHub sont centralisées dans `src/data/journey.ts`.
+- Le CV officiel est publié dans `public/cv/` et accessible depuis toutes les zones CV du portfolio.
 - Ajouter l’URL canonique, `og:url` et une image Open Graph après choix du domaine.
 - Compléter les mentions légales avec les informations de l’hébergeur choisi.
 - Vérifier le fonctionnement réel du formulaire de contact après déploiement.
 - N’ajouter une compétence, une métrique ou une fonctionnalité que si elle peut être justifiée par un projet, un TP ou une expérience réelle.
+
+
+## Curriculum Vitae
+
+Le CV officiel utilisé pour les candidatures est disponible au format PDF dans `public/cv/CV_TRAORE_BUT3_GEII_ESE.pdf`. L’aperçu web du CV reprend les mêmes informations : recherche d’une alternance BUT 3 GEII ESE de 12 mois à partir de septembre 2027, expériences FCLEC et Citeos, compétences techniques, projets, formation, langues et centres d’intérêt.
 
 ## Confidentialité
 

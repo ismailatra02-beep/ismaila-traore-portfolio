@@ -61,6 +61,6 @@ export const journeyMilestones: JourneyMilestone[] = [
 
 export const profileInfo: ContactInfo = {
   email: 'ismailatra02@gmail.com',
-  linkedin: 'https://linkedin.com/in/ismaila-traore',
-  github: 'https://github.com/ismaila-traore',
+  linkedin: 'https://linkedin.com/in/ismaila-traore-3658b72b9',
+  github: 'https://github.com/ismailatra02-beep',
 };

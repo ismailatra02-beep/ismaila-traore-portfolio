@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
-import { Mail, Linkedin, Github, FileText, Send, Copy, Check, ExternalLink, Loader2, AlertCircle } from 'lucide-react';
+import { Mail, Linkedin, Github, FileText, Send, Copy, Check, ExternalLink, Loader2, AlertCircle, Download } from 'lucide-react';
 import { profileInfo } from '../data/journey';
+import { RESUME_FILE_NAME, RESUME_PDF_URL } from '../data/resume';
 
 interface ContactProps {
   onOpenResume: () => void;
@@ -179,7 +180,7 @@ export function Contact({ onOpenResume }: ContactProps) {
                   <ExternalLink className="w-3.5 h-3.5 text-[#94A3B8]" />
                 </div>
                 <div className="text-[11px] font-mono text-[#94A3B8]/85 mt-1 truncate">
-                  in/ismaila-traore
+                  in/ismaila-traore-3658b72b9
                 </div>
               </a>
 
@@ -199,29 +200,39 @@ export function Contact({ onOpenResume }: ContactProps) {
                   <ExternalLink className="w-3.5 h-3.5 text-[#94A3B8]" />
                 </div>
                 <div className="text-[11px] font-mono text-[#94A3B8]/85 mt-1 truncate">
-                  github.com/ismaila-traore
+                  github.com/ismailatra02-beep
                 </div>
               </a>
             </div>
 
             {/* CV Access Card */}
-            <div className="md:col-span-2 lg:col-span-2 lg:col-start-2 p-5 rounded-2xl bg-[#111927] border border-[#168FFF]/40 flex items-center justify-between gap-4">
+            <div className="md:col-span-2 lg:col-span-2 lg:col-start-2 p-5 rounded-2xl bg-[#111927] border border-[#168FFF]/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#080B12] border border-[#1E293B] flex items-center justify-center text-[#22D3EE]">
-                  <FileText className="w-5 h-5" />
+                  <FileText className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white">Curriculum Vitae</h4>
-                  <p className="text-xs font-mono text-[#94A3B8]">Aperçu web — à jour en 2026</p>
+                  <p className="text-xs font-mono text-[#94A3B8]">Alternance BUT 3 GEII ESE • septembre 2027 • 12 mois</p>
                 </div>
               </div>
 
-              <button
-                onClick={onOpenResume}
-                className="px-4 py-2 text-xs font-mono font-medium text-white bg-[#168FFF] hover:bg-[#168FFF]/90 rounded-lg transition-colors glow-electric-subtle"
-              >
-                Consulter
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  onClick={onOpenResume}
+                  className="px-4 py-2 text-xs font-mono font-medium text-white bg-[#168FFF] hover:bg-[#168FFF]/90 rounded-lg transition-colors glow-electric-subtle"
+                >
+                  Consulter
+                </button>
+                <a
+                  href={RESUME_PDF_URL}
+                  download={RESUME_FILE_NAME}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-[#22D3EE] bg-[#080B12] hover:bg-[#0E1420] border border-[#168FFF]/40 hover:border-[#168FFF] rounded-lg transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  Télécharger PDF
+                </a>
+              </div>
             </div>
 
           </div>
