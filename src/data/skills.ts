@@ -8,7 +8,7 @@ export const skillsData: SkillCategory[] = [
     iconName: 'Cpu',
     skills: [
       'STM32 (ARM Cortex-M)',
-      'Arduino Uno',
+      'Arduino (Uno, Mega 2560)',
       'Firmware en C',
       'GPIO',
       'Timers & interruptions',
