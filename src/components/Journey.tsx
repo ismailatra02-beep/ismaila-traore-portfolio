@@ -4,8 +4,8 @@ import { journeyMilestones, journeyOptions } from '../data/journey';
 import type { JourneyMilestone } from '../types';
 
 const milestoneTags: Record<string, string[]> = {
-  '2023': ['Électronique', 'Électrotechnique', 'Automatisme'],
-  '2023–2024': ['Électrotechnique', 'Installations électriques'],
+  '2023': ['Bac technique T2'],
+  '2023–2024': ['BTS', 'Électrotechnique'],
   '2025–2026': ['Électronique', 'Automatisme', 'C', 'Métrologie'],
   '2026–2027': ['STM32', 'VHDL', 'UART / I²C / SPI', 'Systèmes embarqués'],
   '2027–2028': ['12 mois', 'Alternance', 'BUT3'],
