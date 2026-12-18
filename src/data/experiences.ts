@@ -2,6 +2,7 @@ export const professionalExperiences = [
   {
     id: 'fclec',
     company: 'FCLEC — Gentilly',
+    logo: '/images/logos/logo-fclec.png',
     role: 'Technicien électricien stagiaire',
     date: 'Janvier – mars 2027',
     status: 'Stage prévu',
@@ -17,6 +18,7 @@ export const professionalExperiences = [
   {
     id: 'citeos',
     company: 'Citeos (VINCI Energies)',
+    logo: '/images/logos/logo-citeos.png',
     role: 'Stagiaire technicien électrotechnicien',
     date: 'Mai – juin 2024 · 8 semaines',
     status: 'Stage réalisé',

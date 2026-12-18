@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { BriefcaseBusiness, CalendarDays, CheckCircle2, Clock3, Zap } from 'lucide-react';
+import { BriefcaseBusiness, CalendarDays, CheckCircle2, Clock3 } from 'lucide-react';
 import { professionalExperiences } from '../data/experiences';
 
 export function ProfessionalExperiences() {
@@ -30,8 +30,14 @@ export function ProfessionalExperiences() {
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#168FFF]/35 bg-[#168FFF]/10">
-                    <Zap className="h-6 w-6 text-[#22D3EE]" aria-hidden="true" />
+                  <div className="flex h-14 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#1E293B] bg-white p-1.5">
+                    <img
+                      src={experience.logo}
+                      alt={`Logo ${experience.company.split(' ')[0]}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-full max-w-full object-contain"
+                    />
                   </div>
                   <div>
                     <h3 className="text-lg font-bold text-white sm:text-xl">{experience.company}</h3>
