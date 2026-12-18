@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Mail, Linkedin, Github, FileText, Send, Copy, Check, ExternalLink, Loader2, AlertCircle, Download } from 'lucide-react';
 import { profileInfo } from '../data/journey';
-import { RESUME_FILE_NAME, RESUME_PDF_URL } from '../data/resume';
+import { resumeVersionOrder, resumeVersions } from '../data/resume';
 
 interface ContactProps {
   onOpenResume: () => void;
@@ -213,7 +213,7 @@ export function Contact({ onOpenResume }: ContactProps) {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white">Curriculum Vitae</h4>
-                  <p className="text-xs font-mono text-[#94A3B8]">Cycle ingénieur en apprentissage • septembre 2027 • 36 mois</p>
+                  <p className="text-xs font-mono text-[#94A3B8]">Deux versions : BUT3 (12 mois) ou cycle ingénieur (36 mois)</p>
                 </div>
               </div>
 
@@ -224,14 +224,17 @@ export function Contact({ onOpenResume }: ContactProps) {
                 >
                   Consulter
                 </button>
-                <a
-                  href={RESUME_PDF_URL}
-                  download={RESUME_FILE_NAME}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-[#22D3EE] bg-[#080B12] hover:bg-[#0E1420] border border-[#168FFF]/40 hover:border-[#168FFF] rounded-lg transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                  Télécharger PDF
-                </a>
+                {resumeVersionOrder.map((id) => (
+                  <a
+                    key={id}
+                    href={resumeVersions[id].pdfUrl}
+                    download={resumeVersions[id].fileName}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-medium text-[#22D3EE] bg-[#080B12] hover:bg-[#0E1420] border border-[#168FFF]/40 hover:border-[#168FFF] rounded-lg transition-colors"
+                  >
+                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                    {resumeVersions[id].label} (PDF)
+                  </a>
+                ))}
               </div>
             </div>
 

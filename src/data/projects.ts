@@ -186,13 +186,13 @@ export const projectsData: Project[] = [
     description: "Conception en VHDL d’un demi-additionneur, d’un additionneur complet puis d’un additionneur 4 bits par association structurelle de quatre blocs FA.",
     fullDescription: "Le projet m’a permis de passer d’une fonction logique élémentaire à une architecture hiérarchique complète, en validant chaque brique avec un banc de test avant de les assembler.",
     image: '/images/project-fpga.webp',
-    technologies: ['VHDL', 'FPGA', 'Basys 2', 'Banc de test', 'Logique numérique'],
+    technologies: ['VHDL', 'FPGA', 'DE0', 'Quartus II', 'ModelSim', 'Banc de test'],
     features: [
       'Demi-additionneur HA',
       'Additionneur complet FA',
       'Additionneur 4 bits à propagation de retenue',
       'Description structurelle par instanciation de composants',
-      'Validation par bancs de test'
+      'Validation par bancs de test sous ModelSim, puis sur carte DE0 (Quartus II)'
     ],
     architecture: [
       'HA : S = A XOR B, C = A AND B',
@@ -248,9 +248,9 @@ export const projectsData: Project[] = [
           detail: 'Propagation de retenue (ripple carry)'
         },
         {
-          label: 'Carte pédagogique',
-          value: 'Basys 2',
-          detail: 'Support FPGA du TP'
+          label: 'Carte FPGA',
+          value: 'DE0',
+          detail: 'Synthèse et implantation sous Quartus II'
         }
       ],
       result: "Les blocs élémentaires sont validés par simulation, puis réutilisés dans l’architecture 4 bits. Le projet montre surtout la logique de conception hiérarchique : vérifier une brique simple, puis l’intégrer dans un circuit plus complet.",
@@ -267,7 +267,7 @@ export const projectsData: Project[] = [
     title: "RSLang — IDE pour cartes embarquées",
     category: 'Outils embarqués & développement',
     tagline: 'Un langage simple et une interface PC pour piloter des cartes',
-    description: "Développement de RSLang et d’un IDE de bureau permettant d’écrire des instructions simples puis de les envoyer vers des cartes Arduino, STM32 et ESP32.",
+    description: "Développement de RSLang, un langage de programmation en français, et d’un IDE de bureau permettant d’écrire des instructions simples puis de les envoyer vers des cartes Arduino, STM32 et ESP32.",
     fullDescription: "RSLang est un projet personnel autour de la programmation de cartes embarquées. L’idée est de rendre certaines manipulations matérielles plus directes grâce à une syntaxe dédiée et une interface PC qui centralise l’écriture, l’envoi et le retour des commandes.",
     image: '/images/project-rslang.svg',
     technologies: ['RSLang', 'Python', 'Tkinter', 'Arduino', 'STM32', 'ESP32'],
@@ -343,6 +343,67 @@ export const projectsData: Project[] = [
         'Penser l’architecture d’un outil pour qu’il puisse évoluer vers plusieurs cibles.'
       ],
       note: "Projet en cours : la fiche distingue volontairement ce qui fonctionne déjà de ce qui reste à développer."
+    }
+  },
+  {
+    id: 'tir-laser-sae-but1',
+    title: 'Système de tir laser — SAE BUT1',
+    category: 'Électronique & conception de cartes',
+    tagline: 'Deux cartes d’un système de tir : déclenchement et affichage du score',
+    description: "Projet de SAE en BUT1 autour de trois cartes électroniques. J’ai réalisé la carte pistolet, qui gère l’émission du signal laser, et la carte affichage, qui comptabilise les points et affiche le score.",
+    fullDescription: "Le système repose sur trois cartes : un pistolet qui émet le signal lumineux, une cible qui détecte les tirs et une carte d’affichage du score. Ma partie couvre la carte pistolet et la carte affichage.",
+    image: '/images/project-tir-laser.svg',
+    imageCaption: 'Schéma illustratif du système et des deux cartes réalisées',
+    technologies: ['Électronique', 'Conception de cartes', 'Temporisation', 'Alimentation', 'Affichage'],
+    features: [
+      'Gestion de l’émission du signal laser à l’appui sur la gâchette',
+      'Alimentation des composants de la carte pistolet',
+      'Temporisation du signal lumineux destiné à la carte cible',
+      'Protection contre l’inversion de polarité',
+      'Comptage des points et affichage du score du joueur'
+    ],
+    architecture: [
+      'Carte pistolet : déclenchement, temporisation et émission du signal',
+      'Carte cible : détection des tirs et transmission des informations',
+      'Carte affichage : traitement des tirs, comptage et affichage du score'
+    ],
+    status: 'Terminé',
+    date: '2025–2026',
+    caseStudy: {
+      context: "Projet réalisé dans le cadre d’une SAE de première année de BUT GEII à l’IUT du Havre. Le système complet comprend trois cartes électroniques qui communiquent entre elles.",
+      objective: "Concevoir un système de tir où l’appui sur la gâchette émet un signal lumineux vers une cible, puis où les tirs détectés sont comptabilisés et affichés sous forme de score.",
+      role: "J’ai réalisé la carte pistolet et la carte affichage.",
+      contributions: [
+        {
+          title: 'Carte pistolet — déclenchement',
+          detail: "Gestion de l’émission du signal laser lors de l’actionnement de la gâchette."
+        },
+        {
+          title: 'Carte pistolet — alimentation et protection',
+          detail: "Alimentation des composants de la carte et protection contre l’inversion de polarité."
+        },
+        {
+          title: 'Carte pistolet — temporisation',
+          detail: "Temporisation du signal lumineux destiné à la carte cible."
+        },
+        {
+          title: 'Carte affichage',
+          detail: "Réception des informations transmises par la carte cible, traitement des tirs détectés, comptage des points et affichage du score du joueur."
+        }
+      ],
+      flow: [
+        { label: 'Gâchette', detail: 'Appui du joueur' },
+        { label: 'Pistolet', detail: 'Émission temporisée du signal' },
+        { label: 'Cible', detail: 'Détection du tir' },
+        { label: 'Affichage', detail: 'Comptage et score' }
+      ],
+      result: "Les cartes ont été validées par des essais fonctionnels dans le cadre de la SAE.",
+      learnings: [
+        'Découper un système en cartes ayant chacune un rôle précis.',
+        'Prévoir l’alimentation et la protection d’une carte dès sa conception.',
+        'Tenir compte des informations échangées entre plusieurs cartes.'
+      ],
+      note: "L’image de couverture est un schéma illustratif du système, pas une photo des cartes."
     }
   }
 ];

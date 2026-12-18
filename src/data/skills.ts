@@ -56,7 +56,7 @@ export const skillsData: SkillCategory[] = [
       'Logique combinatoire',
       'Conception structurelle',
       'Bancs de test',
-      'Basys 2',
+      'Carte DE0',
     ],
     description:
       'Conception et vérification de blocs logiques en VHDL, de la fonction élémentaire à l’assemblage structurel.',

@@ -1,19 +1,53 @@
 import { professionalExperiences } from './experiences';
 
-export const RESUME_PDF_URL = '/cv/CV_TRAORE_ALTERNANCE_INGENIEUR_2027.pdf';
-export const RESUME_FILE_NAME = 'CV_TRAORE_ALTERNANCE_INGENIEUR_2027.pdf';
+export type ResumeVersionId = 'but3' | 'ingenieur';
+
+export interface ResumeVersion {
+  id: ResumeVersionId;
+  label: string;
+  summary: string;
+  headline: string;
+  rhythm: string;
+  profile: string;
+  pdfUrl: string;
+  fileName: string;
+}
+
+const profileEnd =
+  'Mes projets en électronique et programmation embarquée, associés à mes expériences en électrotechnique, me permettent d’aborder la conception, l’intégration et la validation de systèmes électriques et électroniques.';
+
+export const resumeVersions: Record<ResumeVersionId, ResumeVersion> = {
+  but3: {
+    id: 'but3',
+    label: 'CV BUT3',
+    summary: 'BUT3 GEII en alternance • septembre 2027 • 12 mois',
+    headline: 'Alternance en BUT3 GEII — septembre 2027',
+    rhythm: 'Alternance 12 mois',
+    profile: `Étudiant en BUT GEII, parcours Électronique et Systèmes Embarqués (ESE), je recherche une alternance de 12 mois en BUT3 à partir de septembre 2027. ${profileEnd}`,
+    pdfUrl: '/cv/CV_TRAORE_ALTERNANCE_BUT3_2027.pdf',
+    fileName: 'CV_TRAORE_ALTERNANCE_BUT3_2027.pdf',
+  },
+  ingenieur: {
+    id: 'ingenieur',
+    label: 'CV cycle ingénieur',
+    summary: 'Cycle ingénieur en apprentissage • septembre 2027 • 36 mois',
+    headline: 'Alternance en cycle ingénieur — septembre 2027',
+    rhythm: 'Apprentissage 36 mois (selon cursus)',
+    profile: `Étudiant en BUT GEII, parcours Électronique et Systèmes Embarqués (ESE), je souhaite intégrer un cycle ingénieur en apprentissage dès septembre 2027. ${profileEnd}`,
+    pdfUrl: '/cv/CV_TRAORE_ALTERNANCE_INGENIEUR_2027.pdf',
+    fileName: 'CV_TRAORE_ALTERNANCE_INGENIEUR_2027.pdf',
+  },
+};
+
+export const resumeVersionOrder: ResumeVersionId[] = ['but3', 'ingenieur'];
 
 export const resumeData = {
-  headline: 'Alternance en cycle ingénieur — septembre 2027',
   domains: ['Électronique', 'Électrotechnique', 'Systèmes embarqués'],
-  rhythm: 'Apprentissage 36 mois (selon cursus)',
   mobility: 'France entière',
   permit: 'Permis B',
   phone: '06 41 09 56 56',
   location: 'Paris 18e',
   portfolio: 'https://ismaila-traore.vercel.app/',
-  profile:
-    'Étudiant en BUT GEII, parcours Électronique et Systèmes Embarqués (ESE), je souhaite intégrer un cycle ingénieur en apprentissage dès septembre 2027. Mes projets en électronique et programmation embarquée, associés à mes expériences en électrotechnique, me permettent d’aborder la conception, l’intégration et la validation de systèmes électriques et électroniques.',
   skills: [
     {
       label: 'Électronique et systèmes embarqués',
@@ -52,9 +86,9 @@ export const resumeData = {
   })),
   projects: [
     {
-      title: 'Système d’acquisition multicapteur sur STM32',
+      title: 'RSLang — programmer un microcontrôleur en français',
       detail:
-        'Développement d’un firmware en C sur STM32 : acquisition de données issues de capteurs, communications I²C/SPI/UART, interruptions, timers, filtrage et sérialisation des trames.',
+        'Langage en français et IDE Python/Tkinter pour programmer des cartes Arduino, STM32 et ESP32 par liaison série.',
     },
     {
       title: 'Robot autonome suiveur de ligne',
@@ -63,12 +97,12 @@ export const resumeData = {
     },
     {
       title: 'Conception logique sur FPGA',
-      detail: 'Additionneur paramétrable en VHDL, simulation sous ModelSim et validation sur carte DE0 avec Quartus II.',
+      detail: 'Additionneur 4 bits en VHDL, simulation sous ModelSim et validation sur carte DE0 avec Quartus II.',
     },
     {
-      title: 'Système de tir laser électronique',
+      title: 'Système de tir laser — SAE BUT1',
       detail:
-        'Réalisation autour de trois cartes électroniques : pilotage du module infrarouge, gestion du déclenchement, alimentation et validation par essais fonctionnels.',
+        'Conception de la carte pistolet (déclenchement, temporisation, protection de polarité) et de la carte affichage (score).',
     },
   ],
   education: [

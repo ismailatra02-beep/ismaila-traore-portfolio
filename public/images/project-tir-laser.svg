@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1376" height="768" viewBox="0 0 1376 768" role="img" aria-labelledby="title desc">
+  <title id="title">Schéma du système de tir laser</title>
+  <desc id="desc">Trois cartes reliées : carte pistolet, carte cible et carte affichage du score.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080B12"/>
+      <stop offset="1" stop-color="#0E1C2E"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#22D3EE"/>
+    </marker>
+  </defs>
+  <rect width="1376" height="768" rx="28" fill="url(#bg)"/>
+  <g opacity=".2" stroke="#1E4A68" stroke-width="1">
+    <path d="M0 120H1376M0 240H1376M0 360H1376M0 480H1376M0 600H1376"/>
+    <path d="M140 0V768M280 0V768M420 0V768M560 0V768M700 0V768M840 0V768M980 0V768M1120 0V768M1260 0V768"/>
+  </g>
+  <text x="688" y="130" text-anchor="middle" fill="#F8FAFC" font-family="monospace" font-size="40" font-weight="700">SYSTÈME DE TIR LASER</text>
+  <text x="688" y="180" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="24">SAE BUT1 · trois cartes électroniques</text>
+
+  <g font-family="monospace" text-anchor="middle">
+    <rect x="110" y="270" width="330" height="250" rx="20" fill="#111927" stroke="#168FFF" stroke-width="4"/>
+    <text x="275" y="340" fill="#22D3EE" font-size="30" font-weight="700">CARTE PISTOLET</text>
+    <text x="275" y="395" fill="#CBD5E1" font-size="21">Gâchette · déclenchement</text>
+    <text x="275" y="430" fill="#CBD5E1" font-size="21">Temporisation du signal</text>
+    <text x="275" y="465" fill="#CBD5E1" font-size="21">Alimentation · polarité</text>
+
+    <rect x="523" y="270" width="330" height="250" rx="20" fill="#0B111C" stroke="#26364A" stroke-width="3" stroke-dasharray="10 8"/>
+    <text x="688" y="340" fill="#94A3B8" font-size="30" font-weight="700">CARTE CIBLE</text>
+    <text x="688" y="395" fill="#64748B" font-size="21">Détection des tirs</text>
+    <text x="688" y="430" fill="#64748B" font-size="21">Transmission</text>
+
+    <rect x="936" y="270" width="330" height="250" rx="20" fill="#111927" stroke="#168FFF" stroke-width="4"/>
+    <text x="1101" y="340" fill="#22D3EE" font-size="30" font-weight="700">CARTE AFFICHAGE</text>
+    <text x="1101" y="395" fill="#CBD5E1" font-size="21">Traitement des tirs</text>
+    <text x="1101" y="430" fill="#CBD5E1" font-size="21">Comptage des points</text>
+    <text x="1101" y="465" fill="#CBD5E1" font-size="21">Affichage du score</text>
+  </g>
+
+  <g stroke="#22D3EE" stroke-width="4" fill="none" marker-end="url(#arrow)">
+    <path d="M444 395H515"/>
+    <path d="M857 395H928"/>
+  </g>
+  <g font-family="monospace" font-size="18" fill="#22D3EE" text-anchor="middle">
+    <text x="480" y="375">laser</text>
+    <text x="893" y="375">tirs</text>
+  </g>
+
+  <g font-family="monospace" font-size="20" text-anchor="middle">
+    <rect x="388" y="600" width="24" height="24" rx="4" fill="#111927" stroke="#168FFF" stroke-width="3"/>
+    <text x="520" y="619" fill="#CBD5E1">Cartes réalisées</text>
+    <rect x="720" y="600" width="24" height="24" rx="4" fill="#0B111C" stroke="#26364A" stroke-width="3" stroke-dasharray="5 4"/>
+    <text x="856" y="619" fill="#94A3B8">Autre carte du système</text>
+  </g>
+</svg>

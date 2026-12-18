@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   BriefcaseBusiness,
   Download,
@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { profileInfo } from '../data/journey';
-import { RESUME_FILE_NAME, RESUME_PDF_URL, resumeData } from '../data/resume';
+import { resumeData, resumeVersionOrder, resumeVersions, type ResumeVersionId } from '../data/resume';
 import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ResumeModalProps {
@@ -23,6 +23,8 @@ interface ResumeModalProps {
 
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
+  const [versionId, setVersionId] = useState<ResumeVersionId>('but3');
+  const version = resumeVersions[versionId];
   useAccessibleModal(isOpen, onClose, modalRef);
 
   if (!isOpen) return null;
@@ -50,15 +52,15 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 CV • ISMAILA TRAORE
               </h2>
               <p className="mt-0.5 text-[10px] font-mono text-[#94A3B8]">
-                Cycle ingénieur en apprentissage • septembre 2027 • 36 mois
+                {version.summary}
               </p>
             </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
             <a
-              href={RESUME_PDF_URL}
-              download={RESUME_FILE_NAME}
+              href={version.pdfUrl}
+              download={version.fileName}
               className="hidden items-center gap-1.5 rounded-lg bg-[#168FFF] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#168FFF]/90 sm:flex"
               aria-label="Télécharger le CV au format PDF"
             >
@@ -77,10 +79,31 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
         <div className="overflow-y-auto bg-[#080B12]/60">
           <div className="mx-auto max-w-4xl space-y-7 p-5 text-[#F8FAFC] sm:p-8 lg:p-10">
+            <div role="group" aria-label="Choisir la version du CV" className="flex flex-wrap gap-2">
+              {resumeVersionOrder.map((id) => {
+                const item = resumeVersions[id];
+                const isActive = id === versionId;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setVersionId(id)}
+                    aria-pressed={isActive}
+                    className={`rounded-lg border px-4 py-2 text-xs font-mono font-semibold transition-colors ${
+                      isActive
+                        ? 'border-[#168FFF] bg-[#168FFF] text-white'
+                        : 'border-[#1E293B] bg-[#111927] text-[#A9B6C8] hover:border-[#168FFF]/60 hover:text-white'
+                    }`}
+                  >
+                    {item.label} • {item.rhythm.split(' (')[0]}
+                  </button>
+                );
+              })}
+            </div>
             <header className="grid gap-5 border-b border-[#1E293B] pb-6 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <p className="mb-2 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#22D3EE]">
-                  {resumeData.headline}
+                  {version.headline}
                 </p>
                 <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
                   ISMAILA <span className="text-[#168FFF]">TRAORE</span>
@@ -89,7 +112,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   {resumeData.domains.join(' • ')}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2 text-[11px] font-mono text-[#A9B6C8]">
-                  <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">{resumeData.rhythm}</span>
+                  <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">{version.rhythm}</span>
                   <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">Mobilité : {resumeData.mobility}</span>
                   <span className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">{resumeData.permit}</span>
                 </div>
@@ -116,7 +139,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <Target className="h-4 w-4 text-[#168FFF]" aria-hidden="true" />
                 <h3 id="cv-profile" className="text-xs font-mono font-bold uppercase tracking-widest text-[#168FFF]">Profil</h3>
               </div>
-              <p className="text-sm leading-7 text-[#CBD5E1]">{resumeData.profile}</p>
+              <p className="text-sm leading-7 text-[#CBD5E1]">{version.profile}</p>
             </section>
 
             <section aria-labelledby="cv-links">
@@ -247,12 +270,12 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <section className="rounded-2xl border border-[#168FFF]/40 bg-[#0E1420] p-4 sm:p-5" aria-label="Actions CV">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h3 className="text-sm font-bold text-white">CV ingénieur au format PDF</h3>
-                  <p className="mt-1 text-xs text-[#A9B6C8]">Version générale pour les candidatures en cycle ingénieur.</p>
+                  <h3 className="text-sm font-bold text-white">{version.label} au format PDF</h3>
+                  <p className="mt-1 text-xs text-[#A9B6C8]">{version.summary}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <a
-                    href={RESUME_PDF_URL}
+                    href={version.pdfUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 rounded-lg border border-[#168FFF]/50 bg-[#111927] px-4 py-2 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#168FFF]"
@@ -261,8 +284,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                     Ouvrir le PDF
                   </a>
                   <a
-                    href={RESUME_PDF_URL}
-                    download={RESUME_FILE_NAME}
+                    href={version.pdfUrl}
+                    download={version.fileName}
                     className="inline-flex items-center gap-2 rounded-lg bg-[#168FFF] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#168FFF]/90"
                   >
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
