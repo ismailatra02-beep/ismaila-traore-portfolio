@@ -1,35 +1,39 @@
 import { professionalExperiences } from './experiences';
 
-export const RESUME_PDF_URL = '/cv/CV_TRAORE_BUT3_GEII_ESE.pdf';
-export const RESUME_FILE_NAME = 'CV_TRAORE_BUT3_GEII_ESE.pdf';
+export const RESUME_PDF_URL = '/cv/CV_TRAORE_ALTERNANCE_INGENIEUR_2027.pdf';
+export const RESUME_FILE_NAME = 'CV_TRAORE_ALTERNANCE_INGENIEUR_2027.pdf';
 
 export const resumeData = {
-  headline: 'Alternance BUT 3 GEII ESE — septembre 2027 — 12 mois',
-  domains: ['Électronique', 'Systèmes embarqués', 'Électrotechnique', 'Informatique industrielle'],
-  rhythm: '2 semaines en entreprise / 2 semaines à l’IUT',
-  mobility: 'Île-de-France',
+  headline: 'Alternance en cycle ingénieur — septembre 2027',
+  domains: ['Électronique', 'Électrotechnique', 'Systèmes embarqués'],
+  rhythm: 'Apprentissage 36 mois (selon cursus)',
+  mobility: 'France entière',
   permit: 'Permis B',
   phone: '06 41 09 56 56',
   location: 'Paris 18e',
   portfolio: 'https://ismaila-traore.vercel.app/',
   profile:
-    'Étudiant en BUT GEII, parcours Électronique et Systèmes Embarqués (ESE), je recherche une alternance de 12 mois pour effectuer ma 3e année à partir de septembre 2027. Mes expériences et projets m’ont permis de travailler sur la programmation embarquée, l’électronique, AutoCAD, le dimensionnement électrique et les installations IRVE, aussi bien en phase d’étude que sur chantier.',
+    'Étudiant en BUT GEII, parcours Électronique et Systèmes Embarqués (ESE), je souhaite intégrer un cycle ingénieur en apprentissage dès septembre 2027. Mes projets en électronique et programmation embarquée, associés à mes expériences en électrotechnique, me permettent d’aborder la conception, l’intégration et la validation de systèmes électriques et électroniques.',
   skills: [
     {
       label: 'Électronique et systèmes embarqués',
-      value: 'STM32, C/C++, microcontrôleurs, I²C, SPI, UART, PWM, capteurs, interruptions, timers, conception de circuits.',
+      value: 'STM32, AVR, C/C++, capteurs, ADC, I²C, SPI, UART, interruptions, timers, PWM, conception et essais de cartes électroniques.',
+    },
+    {
+      label: 'Logique numérique',
+      value: 'VHDL, FPGA, simulation ModelSim, synthèse et implantation Quartus II.',
     },
     {
       label: 'Électrotechnique / IRVE',
       value: 'Lecture de schémas, dimensionnement de canalisations, choix de protections, câblage, raccordement, contrôles, essais et diagnostic.',
     },
     {
-      label: 'Automatisme / informatique industrielle',
-      value: 'Python, Ladder, PL7 Pro.',
+      label: 'Automatisme et commande',
+      value: 'Ladder, PL7 Pro, Python, asservissement PI, moteurs à courant continu.',
     },
     {
       label: 'CAO et simulation',
-      value: 'AutoCAD, KiCad, Proteus, EasyEDA, PSIM, WinRelais, WinSchem.',
+      value: 'AutoCAD, KiCad, Proteus, EasyEDA, PSIM, Schemaplic, WinRelais, WinSchem, MATLAB.',
     },
     {
       label: 'Outils',
@@ -55,7 +59,11 @@ export const resumeData = {
     {
       title: 'Robot autonome suiveur de ligne',
       detail:
-        'Programmation des capteurs, commande des moteurs par PWM, mesure de vitesse et asservissement de la trajectoire.',
+        'Carte de capteurs CNY70, conversion ADS1115, commande PWM des moteurs et mesure de vitesse par encodeurs ; travaux sur l’asservissement PI.',
+    },
+    {
+      title: 'Conception logique sur FPGA',
+      detail: 'Additionneur paramétrable en VHDL, simulation sous ModelSim et validation sur carte DE0 avec Quartus II.',
     },
     {
       title: 'Système de tir laser électronique',
@@ -87,8 +95,8 @@ export const resumeData = {
   ],
   languages: [
     'Français : courant',
-    'Anglais : intermédiaire (B1 — lecture de documentation technique)',
+    'Anglais : B2',
     'Wolof : langue maternelle',
   ],
-  interests: ['Football — pratique en club', 'Veille technologique en systèmes embarqués', 'Projets Arduino'],
+  interests: ['Veille technologique en systèmes embarqués', 'Projet entrepreneurial BËGG JOB', 'Football — pratique en club'],
 } as const;

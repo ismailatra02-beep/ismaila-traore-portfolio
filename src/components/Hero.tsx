@@ -43,7 +43,7 @@ export function Hero({ onOpenResume }: HeroProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 flex flex-col justify-center overflow-hidden bg-circuit-grid bg-circuit-grid-animated"
+      className="relative min-h-screen pt-36 pb-16 lg:pt-40 lg:pb-24 flex flex-col justify-center overflow-hidden bg-circuit-grid bg-circuit-grid-animated"
     >
       {/* Ambient background glow */}
       <div aria-hidden="true" className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none -z-10">
@@ -152,7 +152,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               className="pt-2 flex items-center gap-2 text-xs font-mono text-[#94A3B8]"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Recherche d’une alternance BUT 3 à partir de septembre 2027 • 12 mois</span>
+              <span>Recherche d’une alternance dès septembre 2027 • cycle ingénieur ou BUT3</span>
             </motion.div>
           </div>
 

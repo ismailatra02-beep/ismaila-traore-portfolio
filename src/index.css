@@ -79,8 +79,17 @@
   }
 }
 
+#main-content > section[id] {
+  scroll-margin-top: calc(var(--header-height, 110px) + 8px);
+}
+
 section[id] {
   scroll-margin-top: 5.5rem;
+}
+
+.portfolio-shortcuts {
+  scrollbar-width: thin;
+  scrollbar-color: #263447 transparent;
 }
 
 /* Premium motion layer — intentionally subtle and disabled by prefers-reduced-motion. */

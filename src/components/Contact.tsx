@@ -213,7 +213,7 @@ export function Contact({ onOpenResume }: ContactProps) {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white">Curriculum Vitae</h4>
-                  <p className="text-xs font-mono text-[#94A3B8]">Alternance BUT 3 GEII ESE • septembre 2027 • 12 mois</p>
+                  <p className="text-xs font-mono text-[#94A3B8]">Cycle ingénieur en apprentissage • septembre 2027 • 36 mois</p>
                 </div>
               </div>
 

@@ -59,7 +59,7 @@ export function About() {
             </div>
 
             <div className="flex flex-wrap gap-3 border-t border-[#1E293B] pt-6">
-              {['2e année de BUT GEII', 'parcours ESE', 'Alternance BUT 3 : sept. 2027 • 12 mois'].map((label, index) => (
+              {['2e année de BUT GEII', 'parcours ESE', 'Alternance : septembre 2027'].map((label, index) => (
                 <div
                   key={label}
                   className="flex items-center gap-2 rounded-lg border border-[#1E293B] bg-[#111927] px-3 py-1.5 text-xs font-mono text-[#F8FAFC]"

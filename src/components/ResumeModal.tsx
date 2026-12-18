@@ -50,7 +50,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 CV • ISMAILA TRAORE
               </h2>
               <p className="mt-0.5 text-[10px] font-mono text-[#94A3B8]">
-                Alternance BUT 3 GEII ESE • septembre 2027 • 12 mois
+                Cycle ingénieur en apprentissage • septembre 2027 • 36 mois
               </p>
             </div>
           </div>
@@ -247,8 +247,8 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <section className="rounded-2xl border border-[#168FFF]/40 bg-[#0E1420] p-4 sm:p-5" aria-label="Actions CV">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h3 className="text-sm font-bold text-white">CV officiel au format PDF</h3>
-                  <p className="mt-1 text-xs text-[#A9B6C8]">Version complète correspondant exactement au CV utilisé pour les candidatures.</p>
+                  <h3 className="text-sm font-bold text-white">CV ingénieur au format PDF</h3>
+                  <p className="mt-1 text-xs text-[#A9B6C8]">Version générale pour les candidatures en cycle ingénieur.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <a
