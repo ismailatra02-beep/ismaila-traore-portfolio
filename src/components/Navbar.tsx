@@ -7,19 +7,15 @@ interface NavbarProps {
 }
 
 const navLinks = [
-  { label: 'Accueil', href: '#hero' },
   { label: 'Projets', href: '#projects' },
   { label: 'Compétences', href: '#skills' },
   { label: 'Expériences', href: '#experiences' },
-  { label: 'À propos', href: '#about' },
   { label: 'Parcours', href: '#journey' },
-  { label: 'Résultats', href: '#transcripts' },
-  { label: 'BËGG JOB', href: '#entrepreneurship' },
   { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar({ onOpenResume }: NavbarProps) {
-  const [active, setActive] = useState('#hero');
+  const [active, setActive] = useState('');
   const navRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
@@ -31,7 +27,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         const section = document.getElementById(href.slice(1));
         return section && section.getBoundingClientRect().top <= (headerRef.current?.offsetHeight ?? 110) + 32;
       });
-      setActive(current?.href ?? '#hero');
+      setActive(current?.href ?? '');
     };
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -107,7 +103,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         <nav
           ref={navRef}
           aria-label="Navigation principale"
-          className="portfolio-shortcuts mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-3 py-1.5 sm:gap-2 sm:px-6 lg:justify-between lg:px-8"
+          className="portfolio-shortcuts mx-auto flex max-w-7xl items-center justify-between gap-0.5 overflow-x-auto px-2 py-1.5 sm:justify-center sm:gap-3 sm:px-6 lg:gap-6 lg:px-8"
         >
           {navLinks.map((link) => (
             <a
@@ -115,7 +111,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               href={link.href}
               aria-current={active === link.href ? 'location' : undefined}
               onClick={() => setActive(link.href)}
-              className={`shrink-0 whitespace-nowrap rounded-md border px-3 py-2 text-xs font-medium transition-colors sm:text-sm ${
+              className={`shrink-0 whitespace-nowrap rounded-md border px-1.5 py-2 text-xs font-medium sm:px-3 transition-colors sm:text-sm ${
                 active === link.href
                   ? 'border-[#168FFF]/35 bg-[#168FFF]/10 text-[#22D3EE]'
                   : 'border-transparent text-[#A9B6C8] hover:border-[#1E293B] hover:bg-[#111927] hover:text-white'

@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import {
   X,
   ArrowRight,
@@ -12,17 +12,41 @@ import {
   Github,
   ExternalLink,
   CircleDot,
-  PlayCircle
+  PlayCircle,
+  ChevronLeft,
+  Link2,
+  Check
 } from 'lucide-react';
 import { Project } from '../types';
+
+interface ProjectNavigation {
+  previous: Project;
+  next: Project;
+  onNavigate: (project: Project) => void;
+  position: number;
+  total: number;
+}
 
 interface TechnicalProjectDetailProps {
   project: Project;
   onClose: () => void;
+  navigation?: ProjectNavigation;
 }
 
-export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDetailProps) {
+export function TechnicalProjectDetail({ project, onClose, navigation }: TechnicalProjectDetailProps) {
   const study = project.caseStudy;
+  const [copied, setCopied] = useState(false);
+
+  const copyLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#projet-${project.id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.prompt('Lien du projet :', url);
+    }
+  };
 
   if (!study) return null;
 
@@ -41,13 +65,44 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
           <span className="hidden text-[11px] font-mono text-[#8492A6] sm:inline">{project.date}</span>
         </div>
 
-        <button
-          onClick={onClose}
-          className="rounded-lg border border-transparent p-2 text-[#94A3B8] transition-colors hover:border-[#1E293B] hover:bg-[#111927] hover:text-white"
-          aria-label="Fermer le projet"
-        >
-          <X className="h-5 w-5" />
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            onClick={copyLink}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#1E293B] px-2.5 py-1.5 text-[11px] font-mono text-[#A9B6C8] transition-colors hover:border-[#168FFF]/60 hover:text-white"
+            aria-label="Copier le lien de ce projet"
+          >
+            {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span className="hidden sm:inline">{copied ? 'Lien copié' : 'Copier le lien'}</span>
+          </button>
+          {navigation && (
+            <>
+              <button
+                onClick={() => navigation.onNavigate(navigation.previous)}
+                className="rounded-lg p-2 text-[#94A3B8] transition-colors hover:bg-[#111927] hover:text-white"
+                aria-label={`Projet précédent : ${navigation.previous.title}`}
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <span className="hidden font-mono text-[11px] text-[#64748B] sm:inline">
+                {navigation.position}/{navigation.total}
+              </span>
+              <button
+                onClick={() => navigation.onNavigate(navigation.next)}
+                className="rounded-lg p-2 text-[#94A3B8] transition-colors hover:bg-[#111927] hover:text-white"
+                aria-label={`Projet suivant : ${navigation.next.title}`}
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
+          <button
+            onClick={onClose}
+            className="rounded-lg border border-transparent p-2 text-[#94A3B8] transition-colors hover:border-[#1E293B] hover:bg-[#111927] hover:text-white"
+            aria-label="Fermer le projet"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
       <div className="relative overflow-hidden border-b border-[#1E293B]">
@@ -96,7 +151,7 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
               alt={`Illustration — ${project.title}`}
               loading="lazy"
               decoding="async"
-              className={`aspect-[4/3] h-full w-full ${project.imageFit === 'contain' ? 'object-contain bg-[#F5F5F5] p-3' : 'object-cover'}`}
+              className={`aspect-[4/3] h-full w-full ${project.imageFit === 'contain' ? 'object-contain bg-[#080B12] p-3' : 'object-cover'}`}
             />
             {project.imageFit !== 'contain' && <div className="absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-transparent" />}
             <div className="absolute bottom-3 left-3 rounded-md border border-white/10 bg-[#080B12]/80 px-2.5 py-1.5 text-[10px] font-mono text-[#A9B6C8] backdrop-blur-md">
@@ -274,6 +329,29 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
           </div>
         </div>
       </div>
+
+      {navigation && (
+        <nav aria-label="Autres projets" className="grid grid-cols-2 gap-3 border-t border-[#1E293B] bg-[#080B12] px-5 py-4 sm:px-8 lg:px-10">
+          <button
+            onClick={() => navigation.onNavigate(navigation.previous)}
+            className="group rounded-xl border border-[#1E293B] bg-[#0E1420] p-3 text-left transition-colors hover:border-[#168FFF]/60"
+          >
+            <span className="flex items-center gap-1 text-[10px] font-mono uppercase tracking-wider text-[#8492A6]">
+              <ChevronLeft className="h-3 w-3" aria-hidden="true" /> Projet précédent
+            </span>
+            <span className="mt-1 block text-sm font-semibold text-white group-hover:text-[#22D3EE] line-clamp-2">{navigation.previous.title}</span>
+          </button>
+          <button
+            onClick={() => navigation.onNavigate(navigation.next)}
+            className="group rounded-xl border border-[#1E293B] bg-[#0E1420] p-3 text-right transition-colors hover:border-[#168FFF]/60"
+          >
+            <span className="flex items-center justify-end gap-1 text-[10px] font-mono uppercase tracking-wider text-[#8492A6]">
+              Projet suivant <ChevronRight className="h-3 w-3" aria-hidden="true" />
+            </span>
+            <span className="mt-1 block text-sm font-semibold text-white group-hover:text-[#22D3EE] line-clamp-2">{navigation.next.title}</span>
+          </button>
+        </nav>
+      )}
 
       <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1E293B] bg-[#080B12] px-5 py-4 sm:px-8 lg:px-10">
         <div className="text-[11px] font-mono text-[#8492A6]">

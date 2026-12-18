@@ -270,6 +270,7 @@ export const projectsData: Project[] = [
     description: "Développement de RSLang, un langage de programmation en français, et d’un IDE de bureau permettant d’écrire des instructions simples puis de les envoyer vers des cartes Arduino, STM32 et ESP32.",
     fullDescription: "RSLang est un projet personnel autour de la programmation de cartes embarquées. L’idée est de rendre certaines manipulations matérielles plus directes grâce à une syntaxe dédiée et une interface PC qui centralise l’écriture, l’envoi et le retour des commandes.",
     image: '/images/project-rslang.svg',
+    imageFit: 'contain',
     technologies: ['RSLang', 'Python', 'Tkinter', 'Arduino', 'STM32', 'ESP32'],
     features: [
       'Syntaxes dédiées aux entrées/sorties',
@@ -353,6 +354,7 @@ export const projectsData: Project[] = [
     description: "Projet de SAE en BUT1 autour de trois cartes électroniques. J’ai réalisé la carte pistolet, qui gère l’émission du signal laser, et la carte affichage, qui comptabilise les points et affiche le score.",
     fullDescription: "Le système repose sur trois cartes : un pistolet qui émet le signal lumineux, une cible qui détecte les tirs et une carte d’affichage du score. Ma partie couvre la carte pistolet et la carte affichage.",
     image: '/images/project-tir-laser.svg',
+    imageFit: 'contain',
     imageCaption: 'Schéma illustratif du système et des deux cartes réalisées',
     technologies: ['Électronique', 'Conception de cartes', 'Temporisation', 'Alimentation', 'Affichage'],
     features: [

@@ -5,14 +5,28 @@ import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface ProjectModalProps {
   project: Project | null;
+  projects: Project[];
   onClose: () => void;
+  onNavigate: (project: Project) => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, projects, onClose, onNavigate }: ProjectModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   useAccessibleModal(Boolean(project), onClose, modalRef);
 
   if (!project) return null;
+
+  const index = projects.findIndex((item) => item.id === project.id);
+  const navigation =
+    projects.length > 1 && index >= 0
+      ? {
+          previous: projects[(index - 1 + projects.length) % projects.length],
+          next: projects[(index + 1) % projects.length],
+          onNavigate,
+          position: index + 1,
+          total: projects.length,
+        }
+      : undefined;
 
   return (
     <div
@@ -29,7 +43,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         tabIndex={-1}
         className="w-full max-w-6xl outline-none"
       >
-        <TechnicalProjectDetail project={project} onClose={onClose} />
+        <TechnicalProjectDetail key={project.id} project={project} onClose={onClose} navigation={navigation} />
       </div>
     </div>
   );
