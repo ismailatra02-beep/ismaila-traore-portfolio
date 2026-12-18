@@ -149,10 +149,17 @@ export function Hero({ onOpenResume }: HeroProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="pt-2 flex items-center gap-2 text-xs font-mono text-[#94A3B8]"
+              className="pt-2 space-y-2 text-xs font-mono text-[#94A3B8]"
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Recherche d’une alternance dès septembre 2027 • cycle ingénieur ou BUT3</span>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-400" />
+                <span>Recherche d’une alternance dès septembre 2027 • cycle ingénieur ou BUT3</span>
+              </div>
+              <ul className="flex flex-wrap gap-2 pl-4" aria-label="Modalités de l’alternance">
+                <li className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">BUT3 : 2 sem. entreprise / 2 sem. IUT</li>
+                <li className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">Mobilité : toute la France</li>
+                <li className="rounded-full border border-[#1E293B] bg-[#111927] px-3 py-1">Permis B</li>
+              </ul>
             </motion.div>
           </div>
 

@@ -95,7 +95,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                         : 'border-[#1E293B] bg-[#111927] text-[#A9B6C8] hover:border-[#168FFF]/60 hover:text-white'
                     }`}
                   >
-                    {item.label} • {item.rhythm.split(' (')[0]}
+                    {item.label} • {item.rhythm.split(' • ')[0]}
                   </button>
                 );
               })}
