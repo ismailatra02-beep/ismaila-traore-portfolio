@@ -1,17 +1,82 @@
 import { motion } from 'motion/react';
-import { CheckCircle2, Compass, GraduationCap, Sparkles } from 'lucide-react';
-import { journeyMilestones } from '../data/journey';
+import { CheckCircle2, GraduationCap, Sparkles } from 'lucide-react';
+import { journeyMilestones, journeyOptions } from '../data/journey';
+import type { JourneyMilestone } from '../types';
 
 const milestoneTags: Record<string, string[]> = {
   '2023': ['Électronique', 'Électrotechnique', 'Automatisme'],
   '2023–2024': ['Électrotechnique', 'Installations électriques'],
   '2025–2026': ['Électronique', 'Automatisme', 'C', 'Métrologie'],
   '2026–2027': ['STM32', 'VHDL', 'UART / I²C / SPI', 'Systèmes embarqués'],
-  '2027–2028': ['3e année', 'Alternance', 'Industrie'],
-  'Après le BUT': ['Cursus ingénieur', 'Électronique', 'Embarqué'],
+  '2027–2028': ['12 mois', 'Alternance', 'BUT3'],
+  '2027–2030': ['36 mois', 'Apprentissage', 'Cycle ingénieur'],
 };
 
+function MilestoneCard({ milestone }: { milestone: JourneyMilestone }) {
+  const isCurrent = milestone.status === 'En cours';
+  const isValidated = milestone.status === 'Validé';
+  const isFuture = milestone.isFuture;
+  return (
+    <article
+      className={`relative flex h-full flex-col rounded-2xl border p-6 transition-all duration-300 sm:p-7 ${
+        isCurrent
+          ? 'border-[#168FFF] bg-[#111927] shadow-xl shadow-[#168FFF]/10'
+          : isFuture
+            ? 'border-[#22D3EE]/35 bg-[#0E1420] hover:border-[#22D3EE]/70'
+            : 'border-[#1E293B] bg-[#0E1420] hover:border-[#168FFF]/60'
+      }`}
+    >
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <span className="rounded-md border border-[#168FFF]/30 bg-[#080B12] px-3 py-1 text-xs font-mono font-bold text-[#22D3EE]">
+          {milestone.year}
+        </span>
+        {milestone.status && (
+          <span
+            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-mono ${
+              isValidated
+                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
+                : isCurrent
+                  ? 'border-[#168FFF]/30 bg-[#168FFF]/15 font-semibold text-[#22D3EE]'
+                  : 'border-[#22D3EE]/25 bg-[#22D3EE]/5 text-[#B8C4D6]'
+            }`}
+          >
+            {isValidated && <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
+            {isFuture && <Sparkles className="h-3 w-3" aria-hidden="true" />}
+            <span>{milestone.status}</span>
+          </span>
+        )}
+      </div>
+      <h3 className="text-xl font-extrabold tracking-tight text-white">{milestone.title}</h3>
+      <div className="mt-1 flex items-start gap-1.5 text-xs font-mono leading-5 text-[#168FFF]">
+        <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+        <span>{milestone.institution}</span>
+      </div>
+      <p className="mb-4 mt-3.5 text-sm leading-6 text-[#B8C4D6]">{milestone.description}</p>
+      <div className="space-y-2 border-t border-[#1E293B] pt-3">
+        {milestone.keyLearnings.map((item) => (
+          <div key={item} className="flex items-start gap-2.5 text-xs leading-5 text-[#D1D9E6]">
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE]" />
+            <span>{item}</span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-auto">
+        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#1E293B]/70 pt-3">
+          {milestoneTags[milestone.year]?.map((tag) => (
+            <span key={tag} className="rounded border border-[#1E293B] bg-[#080B12] px-2 py-0.5 text-[10px] font-mono text-[#A9B6C8]">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export function Journey() {
+  const pastMilestones = journeyMilestones.filter((milestone) => milestone.status !== 'En cours');
+  const currentMilestone = journeyMilestones.find((milestone) => milestone.status === 'En cours');
+
   return (
     <section id="journey" className="relative overflow-hidden border-t border-[#1E293B]/70 bg-[#0E1420]/70 py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -23,7 +88,7 @@ export function Journey() {
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">FORMATION & OBJECTIFS</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-[#A9B6C8]">
-              Une chronologie volontairement simple : formation validée, année en cours et prochaines étapes visées.
+              Mon parcours de formation et les deux voies envisagées après le BUT2.
             </p>
           </div>
           <div className="text-xs font-mono uppercase tracking-wider text-[#94A3B8]">
@@ -32,23 +97,11 @@ export function Journey() {
         </div>
 
         <div className="relative mx-auto max-w-5xl">
-          <div className="absolute bottom-4 left-5 top-4 w-[2px] bg-[#1E293B] sm:left-1/2 sm:-translate-x-1/2" />
-          <div aria-hidden="true" className="absolute bottom-4 left-5 top-4 w-[2px] sm:left-1/2 sm:-translate-x-1/2">
-            <motion.div
-              className="h-full w-full origin-top bg-gradient-to-b from-[#168FFF] via-[#22D3EE] to-[#168FFF]/30"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 1.15, ease: 'easeOut' }}
-            />
-          </div>
-
-          <div className="space-y-12 sm:space-y-16">
-            {journeyMilestones.map((milestone, idx) => {
+          <div className="relative space-y-12 sm:space-y-16">
+            <div aria-hidden="true" className="absolute bottom-0 left-5 top-4 w-[2px] -translate-x-1/2 bg-[#168FFF]/60 sm:left-1/2" />
+            {pastMilestones.map((milestone, idx) => {
               const isEven = idx % 2 === 0;
-              const isCurrent = milestone.status === 'En cours';
               const isValidated = milestone.status === 'Validé';
-              const isFuture = milestone.isFuture;
 
               return (
                 <motion.div
@@ -60,73 +113,67 @@ export function Journey() {
                   className={`relative flex flex-col items-start sm:flex-row ${isEven ? 'sm:flex-row-reverse' : ''}`}
                 >
                   <div className="absolute left-5 z-10 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#168FFF] bg-[#080B12] shadow-lg shadow-[#168FFF]/20 sm:left-1/2">
-                    {isValidated && <CheckCircle2 className="h-5 w-5 text-emerald-400" aria-hidden="true" />}
-                    {isCurrent && <span className="h-3 w-3 rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE] animate-pulse" />}
-                    {isFuture && <Compass className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />}
+                    {isValidated ? <CheckCircle2 className="h-5 w-5 text-emerald-400" aria-hidden="true" /> : <GraduationCap className="h-4 w-4 text-[#22D3EE]" aria-hidden="true" />}
                   </div>
-
                   <div className="hidden sm:block sm:w-1/2" />
-
                   <div className={`w-full pl-12 sm:w-1/2 sm:pl-0 ${isEven ? 'sm:pr-12' : 'sm:pl-12'}`}>
-                    <article
-                      className={`relative rounded-2xl border p-6 transition-all duration-300 sm:p-7 ${
-                        isCurrent
-                          ? 'border-[#168FFF] bg-[#111927] shadow-xl shadow-[#168FFF]/10'
-                          : isFuture
-                            ? 'border-[#22D3EE]/35 bg-[#0E1420]'
-                            : 'border-[#1E293B] bg-[#0E1420] hover:border-[#168FFF]/60'
-                      }`}
-                    >
-                      <div className="mb-3 flex items-center justify-between gap-2">
-                        <span className="rounded-md border border-[#168FFF]/30 bg-[#080B12] px-3 py-1 text-xs font-mono font-bold text-[#22D3EE]">
-                          {milestone.year}
-                        </span>
-                        {milestone.status && (
-                          <span
-                            className={`flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-mono ${
-                              isValidated
-                                ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-                                : isCurrent
-                                  ? 'border-[#168FFF]/30 bg-[#168FFF]/15 font-semibold text-[#22D3EE]'
-                                  : 'border-[#22D3EE]/25 bg-[#22D3EE]/5 text-[#B8C4D6]'
-                            }`}
-                          >
-                            {isValidated && <CheckCircle2 className="h-3 w-3" aria-hidden="true" />}
-                            {isFuture && <Sparkles className="h-3 w-3" aria-hidden="true" />}
-                            <span>{milestone.status}</span>
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="text-xl font-extrabold tracking-tight text-white">{milestone.title}</h3>
-                      <div className="mt-1 flex items-start gap-1.5 text-xs font-mono leading-5 text-[#168FFF]">
-                        <GraduationCap className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
-                        <span>{milestone.institution}</span>
-                      </div>
-                      <p className="mb-4 mt-3.5 text-sm leading-6 text-[#B8C4D6]">{milestone.description}</p>
-
-                      <div className="space-y-2 border-t border-[#1E293B] pt-3">
-                        {milestone.keyLearnings.map((item) => (
-                          <div key={item} className="flex items-start gap-2.5 text-xs leading-5 text-[#D1D9E6]">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#22D3EE]" />
-                            <span>{item}</span>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#1E293B]/70 pt-3">
-                        {milestoneTags[milestone.year]?.map((tag) => (
-                          <span key={tag} className="rounded border border-[#1E293B] bg-[#080B12] px-2 py-0.5 text-[10px] font-mono text-[#A9B6C8]">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </article>
+                    <MilestoneCard milestone={milestone} />
                   </div>
                 </motion.div>
               );
             })}
           </div>
+
+          {currentMilestone && (
+            <>
+              {/* Join the chronological spine to the central, current BUT2 card. */}
+              <div aria-hidden="true" className="relative h-12">
+                <div className="absolute left-5 top-0 h-6 w-[2px] -translate-x-1/2 bg-[#168FFF]/60 sm:hidden" />
+                <div className="absolute left-5 right-1/2 top-6 h-[2px] bg-[#168FFF]/60 sm:hidden" />
+                <div className="absolute bottom-0 left-1/2 top-6 w-[2px] -translate-x-1/2 bg-[#168FFF]/60 sm:top-0" />
+              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4 }}
+                className="relative mx-auto max-w-2xl pt-12"
+              >
+                <div aria-hidden="true" className="absolute left-1/2 top-0 flex h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#168FFF] bg-[#080B12] shadow-lg shadow-[#168FFF]/20">
+                  <span className="h-3 w-3 animate-pulse rounded-full bg-[#22D3EE] shadow-[0_0_8px_#22D3EE]" />
+                </div>
+                <div aria-hidden="true" className="absolute left-1/2 top-10 h-2 w-[2px] -translate-x-1/2 bg-[#22D3EE]" />
+                <MilestoneCard milestone={currentMilestone} />
+              </motion.div>
+
+              {/* Both routes start from the same BUT2 milestone, not from each other. */}
+              <div role="group" aria-label="Deux voies de poursuite d’études possibles dès septembre 2027" className="relative">
+                <div aria-hidden="true" className="mx-auto h-8 w-[2px] bg-[#22D3EE]/75" />
+                <h3 className="mx-auto w-fit rounded-full border border-[#168FFF]/40 bg-[#111927] px-4 py-2 text-center text-xs font-semibold tracking-wide text-[#22D3EE] sm:text-sm">
+                  Deux voies possibles · Septembre 2027
+                </h3>
+                <div aria-hidden="true" className="mx-auto h-7 w-[2px] bg-[#22D3EE]/75" />
+                <div className="relative grid grid-cols-1 md:grid-cols-2">
+                  <div aria-hidden="true" className="absolute left-4 right-1/2 top-0 h-[2px] bg-[#22D3EE]/75 md:left-1/4 md:right-1/4" />
+                  {journeyOptions.map((option, idx) => (
+                    <motion.div
+                      key={option.title}
+                      initial={{ opacity: 0, y: 12 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: idx * 0.08 }}
+                      className={`relative pl-10 pt-4 md:px-4 md:pt-10 ${idx === 0 ? 'pb-6 md:pb-0' : ''}`}
+                    >
+                      <div aria-hidden="true" className={`absolute left-4 top-0 w-[2px] bg-[#22D3EE]/75 md:hidden ${idx === 0 ? 'bottom-0' : 'h-9'}`} />
+                      <div aria-hidden="true" className="absolute left-4 top-9 h-[2px] w-6 bg-[#22D3EE]/75 md:hidden" />
+                      <div aria-hidden="true" className="absolute left-1/2 top-0 hidden h-10 w-[2px] -translate-x-1/2 bg-[#22D3EE]/75 md:block" />
+                      <MilestoneCard milestone={option} />
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </section>

@@ -45,33 +45,32 @@ export const journeyMilestones: JourneyMilestone[] = [
     ],
     status: 'En cours',
   },
+];
+
+export const journeyOptions: JourneyMilestone[] = [
   {
     year: '2027–2028',
-    title: 'Poursuite possible : 3e année de BUT en alternance',
-    institution: 'Parcours ESE — rentrée de septembre 2027',
-    description:
-      'En cas de poursuite du BUT GEII, consolider l’expérience de terrain grâce à une alternance dans les domaines de l’électronique, de l’électrotechnique ou de l’informatique industrielle.',
+    title: 'BUT3 GEII en alternance',
+    institution: 'Parcours Électronique et Systèmes Embarqués (ESE)',
+    description: 'Poursuivre le BUT en troisième année à partir de septembre 2027, avec une alternance de 12 mois.',
     keyLearnings: [
-      'Mettre les acquis du BUT au service de projets industriels',
-      'Développer l’autonomie technique en entreprise',
-      'Renforcer la conception, la mise au point et la validation',
+      'Consolider mes compétences en GEII',
+      'Développer mon autonomie en entreprise',
     ],
     isFuture: true,
     status: 'Objectif',
   },
   {
-    year: 'Après le BUT',
-    title: 'Poursuite vers un cursus d’ingénieur',
-    institution: 'Électronique & systèmes embarqués',
-    description:
-      'Objectif à moyen terme : poursuivre vers une formation d’ingénieur afin d’approfondir la conception électronique et le développement de systèmes embarqués.',
+    year: '2027–2030',
+    title: 'Cycle ingénieur en apprentissage',
+    institution: 'Électronique et systèmes embarqués / Génie électrique',
+    description: 'Intégrer une école d’ingénieurs dès septembre 2027, sous réserve d’admission, avec une alternance de 36 mois.',
     keyLearnings: [
-      'Approfondir l’électronique et l’embarqué',
-      'Élargir l’expérience de conception et de validation',
-      'Évoluer vers des projets industriels à forte composante technique',
+      'Approfondir la conception et la validation de systèmes',
+      'Évoluer vers des missions d’ingénierie',
     ],
     isFuture: true,
-    status: 'Objectif de formation',
+    status: 'Objectif',
   },
 ];
 
