@@ -27,12 +27,12 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           <Hero onOpenResume={() => setIsResumeOpen(true)} />
           <SelectedProjects />
-          <EntrepreneurshipSection />
           <Skills />
           <ProfessionalExperiences />
           <About />
           <Journey />
           <Transcripts />
+          <EntrepreneurshipSection />
           <Contact onOpenResume={() => setIsResumeOpen(true)} />
         </main>
 

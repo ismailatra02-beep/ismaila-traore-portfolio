@@ -9,12 +9,12 @@ interface NavbarProps {
 const navLinks = [
   { label: 'Accueil', href: '#hero' },
   { label: 'Projets', href: '#projects' },
-  { label: 'BËGG JOB', href: '#entrepreneurship' },
   { label: 'Compétences', href: '#skills' },
   { label: 'Expériences', href: '#experiences' },
   { label: 'À propos', href: '#about' },
   { label: 'Parcours', href: '#journey' },
   { label: 'Résultats', href: '#transcripts' },
+  { label: 'BËGG JOB', href: '#entrepreneurship' },
   { label: 'Contact', href: '#contact' },
 ];
 
