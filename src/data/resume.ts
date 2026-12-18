@@ -51,7 +51,7 @@ export const resumeData = {
   skills: [
     {
       label: 'Électronique et systèmes embarqués',
-      value: 'STM32, AVR, C/C++, capteurs, ADC, I²C, SPI, UART, interruptions, timers, PWM, conception et essais de cartes électroniques.',
+      value: 'STM32, AVR, C/C++, capteurs, ADC, I²C, UART, interruptions, timers, PWM, conception et essais de cartes électroniques.',
     },
     {
       label: 'Logique numérique',

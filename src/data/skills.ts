@@ -69,7 +69,6 @@ export const skillsData: SkillCategory[] = [
     skills: [
       'UART / USART',
       'I²C',
-      'SPI',
       'Liaison série PC–carte',
     ],
     description:
