@@ -130,3 +130,20 @@ section[id] {
   82% { opacity: 0.35; }
   100% { transform: translateY(230px); opacity: 0; }
 }
+
+/* Oscilloscope beam in the hero */
+.scope-beam {
+  stroke-dasharray: 40 960;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+  animation: scope-sweep 4.5s linear 2.8s infinite;
+}
+@keyframes scope-sweep {
+  0% { stroke-dashoffset: 1000; opacity: 0; }
+  4% { opacity: 0.9; }
+  92% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scope-beam { animation: none; display: none; }
+}

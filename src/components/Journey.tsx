@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { CheckCircle2, GraduationCap, Sparkles } from 'lucide-react';
+import { CheckCircle2, FileCheck2, GraduationCap, Sparkles } from 'lucide-react';
 import { journeyMilestones, journeyOptions } from '../data/journey';
 import type { JourneyMilestone } from '../types';
 
@@ -174,6 +174,21 @@ export function Journey() {
               </div>
             </>
           )}
+        </div>
+
+        {/* Academic results, merged here from the former "Résultats" section */}
+        <div className="mx-auto mt-14 flex max-w-3xl items-start gap-3 rounded-xl border border-[#168FFF]/25 bg-[#168FFF]/5 p-4 sm:p-5">
+          <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-[#22D3EE]" aria-hidden="true" />
+          <div>
+            <div className="text-sm font-semibold text-white">Résultats : BUT1 validé (60 ECTS) • relevé officiel disponible sur demande</div>
+            <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+              Le relevé n’est pas publié sur le site pour protéger les données personnelles qu’il contient. Les résultats de 2e année
+              seront ajoutés après leur publication officielle par l’IUT.
+            </p>
+            <a href="#contact" className="mt-2 inline-flex text-xs font-mono font-semibold text-[#22D3EE] hover:text-white">
+              Me contacter pour le relevé →
+            </a>
+          </div>
         </div>
       </div>
     </section>

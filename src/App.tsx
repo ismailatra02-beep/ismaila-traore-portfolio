@@ -8,7 +8,6 @@ import { Skills } from './components/Skills';
 import { ProfessionalExperiences } from './components/ProfessionalExperiences';
 import { About } from './components/About';
 import { Journey } from './components/Journey';
-import { Transcripts } from './components/Transcripts';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { ResumeModal } from './components/ResumeModal';
@@ -31,7 +30,6 @@ export default function App() {
           <ProfessionalExperiences />
           <About />
           <Journey />
-          <Transcripts />
           <EntrepreneurshipSection />
           <Contact onOpenResume={() => setIsResumeOpen(true)} />
         </main>

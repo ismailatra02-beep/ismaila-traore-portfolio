@@ -1,5 +1,6 @@
 import { ArrowRight, FileText, Cpu, Code2, Activity } from 'lucide-react';
 import { motion } from 'motion/react';
+import { ScopeTrace } from './ScopeTrace';
 
 interface HeroProps {
   onOpenResume: () => void;
@@ -269,8 +270,11 @@ export function Hero({ onOpenResume }: HeroProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 pt-8 border-t border-[#1E293B]/70"
+          className="mt-14"
         >
+          <div className="mb-6">
+            <ScopeTrace />
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
             {miniIndicators.map((item) => {
               const Icon = item.icon;
