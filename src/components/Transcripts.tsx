@@ -6,23 +6,13 @@ export function Transcripts() {
   const results = [
     {
       label: 'Année universitaire',
-      value: '2024–2025',
+      value: '2025–2026',
       detail: '1re année de BUT GEII',
     },
     {
       label: 'Crédits validés',
       value: '60 ECTS',
       detail: '1re année validée',
-    },
-    {
-      label: 'Compétence Concevoir',
-      value: '12,50 / 20',
-      detail: 'Moyenne de compétence',
-    },
-    {
-      label: 'Compétence Vérifier',
-      value: '14,00 / 20',
-      detail: 'Moyenne de compétence',
     },
   ];
 
@@ -42,7 +32,7 @@ export function Transcripts() {
               Résultats académiques
             </h2>
             <p className="mt-2 max-w-2xl text-base text-[#94A3B8]">
-              Une synthèse volontairement concise de mes résultats officiels en BUT GEII, sans publication de documents contenant des données personnelles.
+              Année de formation et crédits validés. Les relevés de notes sont disponibles sur demande.
             </p>
           </div>
 
@@ -68,7 +58,7 @@ export function Transcripts() {
             <div className="mb-6 flex flex-col gap-3 border-b border-[#1E293B] pb-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <div className="text-xs font-mono uppercase tracking-widest text-[#22D3EE]">BUT GEII • 1re année</div>
-                <h3 className="mt-1 text-xl font-bold text-white">Résultats officiels 2024–2025</h3>
+                <h3 className="mt-1 text-xl font-bold text-white">BUT1 validé — 2025–2026</h3>
               </div>
               <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-mono font-medium text-emerald-400">
                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />

@@ -78,12 +78,12 @@ export const resumeData = {
   ],
   education: [
     {
-      period: '2025 – 2027',
+      period: '2026 – 2027',
       institution: 'IUT d’Évry Val d’Essonne — Université Paris-Saclay',
-      detail: 'BUT GEII — parcours ESE — BUT 2 en cours (fin juin 2027)',
+      detail: 'BUT GEII — parcours ESE : BUT2 (2e année). Parcours à Évry : 2026–2028 si poursuite en BUT3.',
     },
     {
-      period: '2024 – 2025',
+      period: '2025 – 2026',
       institution: 'IUT du Havre',
       detail: 'BUT 1 génie électrique et informatique industrielle',
     },
@@ -91,6 +91,11 @@ export const resumeData = {
       period: '2023 – 2024',
       institution: 'Lycée polyvalent La Briquerie — Thionville',
       detail: 'BTS électrotechnique',
+    },
+    {
+      period: '2023',
+      institution: 'Lycée Seydina Limamou Laye — Sénégal',
+      detail: 'Baccalauréat T2 — Électrotechnique et Électronique',
     },
   ],
   languages: [

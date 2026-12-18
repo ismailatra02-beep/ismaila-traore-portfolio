@@ -3,9 +3,11 @@ import { CheckCircle2, Compass, GraduationCap, Sparkles } from 'lucide-react';
 import { journeyMilestones } from '../data/journey';
 
 const milestoneTags: Record<string, string[]> = {
-  '2024–2025': ['Électronique', 'Automatisme', 'C', 'Métrologie'],
+  '2023': ['Électronique', 'Électrotechnique', 'Automatisme'],
+  '2023–2024': ['Électrotechnique', 'Installations électriques'],
+  '2025–2026': ['Électronique', 'Automatisme', 'C', 'Métrologie'],
   '2026–2027': ['STM32', 'VHDL', 'UART / I²C / SPI', 'Systèmes embarqués'],
-  '2027': ['3e année', 'Alternance', 'Industrie'],
+  '2027–2028': ['3e année', 'Alternance', 'Industrie'],
   'Après le BUT': ['Cursus ingénieur', 'Électronique', 'Embarqué'],
 };
 
