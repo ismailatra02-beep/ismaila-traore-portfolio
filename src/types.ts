@@ -15,6 +15,11 @@ export interface ProjectCaseStudy {
     value: string;
     detail?: string;
   }[];
+  evidence?: Array<{
+    image: string;
+    alt: string;
+    caption: string;
+  }>;
   result: string;
   learnings: string[];
   note?: string;
@@ -28,6 +33,8 @@ export interface Project {
   description: string;
   fullDescription: string;
   image: string;
+  imageCaption?: string;
+  imageFit?: 'contain' | 'cover';
   technologies: string[];
   features: string[];
   architecture?: string[];
@@ -38,6 +45,7 @@ export interface Project {
   };
   githubUrl?: string;
   demoUrl?: string;
+  demoVideo?: { src: string; caption: string };
   status: 'Terminé' | 'En cours' | 'Prototypage';
   date: string;
   caseStudy?: ProjectCaseStudy;

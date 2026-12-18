@@ -10,7 +10,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
     <article
       id={`project-card-${project.id}`}
-      className="group flex flex-col rounded-2xl bg-[#111927] border border-[#1E293B] hover:border-[#168FFF]/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#168FFF]/10 overflow-hidden"
+      className="group flex h-full flex-col rounded-2xl bg-[#111927] border border-[#1E293B] hover:border-[#168FFF]/60 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#168FFF]/10 overflow-hidden"
     >
       {/* Visual Thumbnail */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[#0E1420] border-b border-[#1E293B]">
@@ -20,16 +20,22 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+          className={`w-full h-full object-center group-hover:scale-105 transition-transform duration-500 ease-out ${project.imageFit === 'contain' ? 'object-contain bg-[#F5F5F5] p-4' : 'object-cover'}`}
         />
 
         {/* Subtle dark gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111927] via-transparent to-black/30" />
+        {project.imageFit !== 'contain' && <div className="absolute inset-0 bg-gradient-to-t from-[#111927] via-transparent to-black/30" />}
         <div className="project-scanline absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#22D3EE]/80 to-transparent opacity-0 group-hover:opacity-100" aria-hidden="true" />
 
+        {project.imageCaption && (
+          <span className="absolute bottom-3 left-3 right-auto max-w-[calc(100%-1.5rem)] rounded-md border border-[#1E293B] bg-[#080B12]/90 px-2.5 py-1 text-[10px] font-mono leading-4 text-[#D1D9E6]">
+            {project.imageCaption}
+          </span>
+        )}
+
         {/* Category badge */}
-        <div className="absolute top-3.5 left-3.5">
-          <span className="px-2.5 py-1 rounded-md bg-[#080B12]/85 backdrop-blur-md border border-[#1E293B] text-[11px] font-mono font-medium text-[#22D3EE]">
+        <div className="absolute top-3.5 left-3.5 max-w-[calc(100%-7rem)]">
+          <span className="inline-block px-2.5 py-1 rounded-md bg-[#080B12]/85 backdrop-blur-md border border-[#1E293B] text-[11px] font-mono font-medium text-[#22D3EE]">
             {project.category}
           </span>
         </div>

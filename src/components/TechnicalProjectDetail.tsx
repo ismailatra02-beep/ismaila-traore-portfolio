@@ -11,7 +11,8 @@ import {
   ChevronRight,
   Github,
   ExternalLink,
-  CircleDot
+  CircleDot,
+  PlayCircle
 } from 'lucide-react';
 import { Project } from '../types';
 
@@ -95,11 +96,11 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
               alt={`Illustration — ${project.title}`}
               loading="lazy"
               decoding="async"
-              className="aspect-[4/3] h-full w-full object-cover"
+              className={`aspect-[4/3] h-full w-full ${project.imageFit === 'contain' ? 'object-contain bg-[#F5F5F5] p-3' : 'object-cover'}`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-transparent" />
+            {project.imageFit !== 'contain' && <div className="absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-transparent" />}
             <div className="absolute bottom-3 left-3 rounded-md border border-white/10 bg-[#080B12]/80 px-2.5 py-1.5 text-[10px] font-mono text-[#A9B6C8] backdrop-blur-md">
-              Illustration du projet
+              {project.imageCaption ?? 'Illustration du projet'}
             </div>
           </div>
         </div>
@@ -110,10 +111,12 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
           <aside className="hidden lg:block">
             <div className="sticky top-20 space-y-2 border-l border-[#1E293B] pl-4 text-xs">
               {[
+                ...(project.demoVideo ? [['demonstration', 'Démonstration']] : []),
                 ['point-de-depart', 'Le point de départ'],
                 ['realisation', 'Ce que j’ai fait'],
                 ['fonctionnement', 'Fonctionnement'],
                 ['choix-techniques', 'Choix techniques'],
+                ...(study.evidence?.length || project.codeSnippet ? [['preuves', 'Éléments techniques']] : []),
                 ['resultat', 'Résultat'],
                 ['retour', 'Ce que j’en retiens']
               ].map(([id, label]) => (
@@ -125,6 +128,21 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
           </aside>
 
           <div className="min-w-0 space-y-12">
+            {project.demoVideo && (
+              <section id="demonstration" className="scroll-mt-24">
+                <SectionEyebrow icon={<PlayCircle className="h-3.5 w-3.5" />} label="Essai réel" />
+                <h2 className="mt-3 text-2xl font-bold tracking-tight text-white">Démonstration du robot</h2>
+                <figure className="mt-5 overflow-hidden rounded-2xl border border-[#263447] bg-[#080B12]">
+                  <video controls playsInline preload="none" aria-label="Vidéo de démonstration du robot suiveur de ligne" className="mx-auto block max-h-[480px] w-full object-contain">
+                    <source src={project.demoVideo.src} type="video/mp4" />
+                    Votre navigateur ne prend pas en charge la lecture vidéo.
+                  </video>
+                  <figcaption className="border-t border-[#263447] px-4 py-3 text-sm leading-6 text-[#A9B6C8]">
+                    {project.demoVideo.caption}
+                  </figcaption>
+                </figure>
+              </section>
+            )}
             <section id="point-de-depart" className="scroll-mt-24">
               <SectionEyebrow icon={<CircleDot className="h-3.5 w-3.5" />} label="Contexte" />
               <h2 className="mt-3 text-2xl font-bold tracking-tight text-white">Le point de départ</h2>
@@ -199,6 +217,31 @@ export function TechnicalProjectDetail({ project, onClose }: TechnicalProjectDet
                     </div>
                   ))}
                 </div>
+              </section>
+            )}
+
+            {(study.evidence?.length || project.codeSnippet) && (
+              <section id="preuves" className="scroll-mt-24">
+                <SectionEyebrow icon={<Cpu className="h-3.5 w-3.5" />} label="Éléments techniques" />
+                <h2 className="mt-3 text-2xl font-bold tracking-tight text-white">Schémas, mesures et code</h2>
+                {study.evidence && (
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    {study.evidence.map((item, index) => (
+                      <figure key={item.image} className={`overflow-hidden rounded-xl border border-[#263447] bg-[#0E1420] ${index === 0 ? 'sm:col-span-2' : ''}`}>
+                        <a href={item.image} target="_blank" rel="noreferrer" aria-label={`Agrandir : ${item.caption}`}>
+                          <img src={item.image} alt={item.alt} loading="lazy" decoding="async" className="w-full bg-white object-contain p-2" />
+                        </a>
+                        <figcaption className="p-3 text-xs leading-5 text-[#A9B6C8]">{item.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+                {project.codeSnippet && (
+                  <div className="mt-5 overflow-hidden rounded-xl border border-[#263447] bg-[#080B12]">
+                    <div className="border-b border-[#263447] px-4 py-3 text-xs font-mono text-[#22D3EE]">{project.id === 'sae3-robot-suiveur-ligne' ? 'Extrait du correcteur PI' : project.codeSnippet.filename} · {project.codeSnippet.language}</div>
+                    <pre className="overflow-x-auto p-4 text-xs leading-6 text-[#D1D9E6]"><code>{project.codeSnippet.code}</code></pre>
+                  </div>
+                )}
               </section>
             )}
 

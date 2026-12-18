@@ -2,6 +2,101 @@ import { Project } from '../types';
 
 export const projectsData: Project[] = [
   {
+    id: 'sae3-robot-suiveur-ligne',
+    title: 'Robot autonome suiveur de ligne — SAE3',
+    category: 'Robotique & systèmes embarqués',
+    tagline: 'De la détection optique au pilotage asservi des roues',
+    description: 'Conception en binôme d’un robot mobile : carte de détection B04 à quatre capteurs CNY70, acquisition ADS1115, programmation AVR et régulation des moteurs à courant continu.',
+    fullDescription: 'Projet de BUT2 GEII associant électronique analogique, conception de PCB, acquisition numérique, programmation embarquée et contrôle-commande.',
+    image: '/images/sae3-robot.webp',
+    imageCaption: 'Robot en essai — image extraite de la démonstration',
+    imageFit: 'cover',
+    demoVideo: {
+      src: '/videos/sae3-demonstration.mp4',
+      caption: 'Essai réel du robot sur une piste noire : déplacement et passage d’une courbe. Extrait de 15 secondes, décembre 2026.',
+    },
+    technologies: ['Arduino Mega 2560', 'C/C++', 'CNY70', 'ADS1115', 'PWM', 'I²C', 'PI', 'WinTypon'],
+    features: [
+      'Dimensionnement de quatre voies optiques et réalisation du circuit imprimé B04',
+      'Acquisition des tensions par ADS1115 et seuil par capteur',
+      'Traitement binaire de la position de la ligne',
+      'Commande PWM indépendante de deux moteurs à courant continu',
+      'Mesure de vitesse par encodeurs et correction PI',
+    ],
+    status: 'En cours',
+    date: '2026–2027',
+    codeSnippet: {
+      language: 'C++',
+      filename: 'SAE3_PI_Recentrage_Vitesses_Reglables.ino',
+      code: `float correcteurPI(float erreur, float Kp, float Ki,
+                  float &integrale, float deltaT) {
+    float uBrut = Kp * erreur + integrale;
+    float commande = constrain(uBrut, 0.0f, 100.0f);
+    bool saturationHaute = (uBrut >= 100.0 && erreur > 0.0);
+    bool saturationBasse = (uBrut <= 0.0 && erreur < 0.0);
+    if (!saturationHaute && !saturationBasse)
+        integrale += Ki * deltaT * erreur;
+    return commande;
+}`
+    },
+    caseStudy: {
+      context: 'Cette SAE3 de deuxième année de BUT GEII à l’IUT d’Évry est réalisée en binôme. Elle consiste à concevoir et intégrer les sous-systèmes électroniques et logiciels d’un robot capable de suivre une ligne noire sur fond clair.',
+      objective: 'Détecter la position de la ligne par quatre voies optiques, déterminer des consignes de vitesse et commander les deux moteurs de manière indépendante afin de recentrer le robot.',
+      role: 'En binôme, j’ai contribué à la caractérisation des capteurs, au dimensionnement électronique, au routage et aux vérifications de la carte B04, ainsi qu’au développement et aux essais du programme embarqué de suivi de ligne et de commande moteur.',
+      contributions: [
+        {
+          title: 'Conception de la carte de détection B04',
+          detail: 'Étude du phototransistor et de la LED infrarouge du CNY70 ; dimensionnement des résistances, réglage par potentiomètre PT204 et routage des quatre voies sous WinTypon. La carte définitive distribue les signaux AIN0 à AIN3 vers le convertisseur.'
+        },
+        {
+          title: 'Acquisition et calibrage noir/blanc',
+          detail: 'Relevés de tension à différentes distances, comparaison des contrastes, seuils individuels, lecture des quatre entrées de l’ADS1115 via I²C. Le mot de détection sur quatre bits encode le noir à 1 et le blanc à 0.'
+        },
+        {
+          title: 'Programmation embarquée et trajectoire',
+          detail: 'Développement sur Arduino Mega 2560 en C/C++ : états des capteurs, détermination de la position, consignes gauche/droite différentielles et logique de recherche de la ligne en cas de perte.'
+        },
+        {
+          title: 'Commande des moteurs et asservissement',
+          detail: 'Configuration des timers 3 et 4 pour la PWM, exploitation des impulsions d’encodeurs par interruptions, calcul de vitesse et mise en œuvre de correcteurs PI indépendants avec limitation de la commande et anti-saturation de l’intégrale.'
+        },
+        {
+          title: 'Vérifications et mise au point',
+          detail: 'Contrôles de continuité et d’isolement sur la carte fabriquée, contrôle de l’écartement des capteurs centraux, essais de lecture analogique et binaire puis essais progressifs de recentrage et de régulation des roues.'
+        },
+      ],
+      flow: [
+        { label: 'Piste noir/blanc', detail: 'Réflectivité du sol' },
+        { label: '4 CNY70', detail: 'Tensions analogiques' },
+        { label: 'ADS1115', detail: 'Conversion et lecture I²C' },
+        { label: 'Mega 2560', detail: 'Mot binaire → consignes de vitesse' },
+        { label: 'PI des roues', detail: 'Comparaison consigne / vitesse mesurée' },
+        { label: 'PWM et moteurs', detail: 'Commande des deux roues' },
+        { label: 'Encodeurs', detail: 'Mesure de vitesse renvoyée aux PI' },
+      ],
+      technicalChoices: [
+        { label: 'Détection', value: '4 × CNY70', detail: 'R1 = 100 Ω, R2 = 24 kΩ, PT204 = 200 kΩ' },
+        { label: 'CAN externe', value: 'ADS1115 · I²C', detail: 'Quatre voies analogiques ; adresse 0x48' },
+        { label: 'Microcontrôleur', value: 'ATmega2560 / Arduino Mega', detail: 'Programmation C/C++, registres et interruptions' },
+        { label: 'Commande', value: 'PWM + PI de vitesse', detail: 'Deux moteurs à courant continu, retour encodeurs' },
+      ],
+      evidence: [
+        { image: '/images/sae3-architecture.webp', alt: 'Architecture fonctionnelle avec capteurs, conversion, microcontrôleur, correcteurs de vitesse, PWM, moteurs et retour des encodeurs', caption: 'Schéma fonctionnel initial : détection, décision, action et retour des encodeurs. Le bloc PID représente l’architecture générale ; le programme de mise au point utilise des correcteurs PI.' },
+        { image: '/images/sae3-cny70-schema.webp', alt: 'Schéma électrique d’une voie CNY70 avec résistance d’émission et résistance de tirage réglable', caption: 'Schéma d’une voie optique CNY70 : alimentation, polarisation et sortie analogique.' },
+        { image: '/images/sae3-b04.webp', alt: 'Typon du circuit imprimé B04', caption: 'Typon de la carte B04 — routage des quatre voies optiques.' },
+        { image: '/images/sae3-mesures.webp', alt: 'Quatre courbes de mesure des tensions noir et blanc en fonction de la distance', caption: 'Caractérisation initiale des quatre capteurs : comparaison des tensions noir/blanc et des seuils selon la distance.' },
+      ],
+      result: 'La réalisation et les essais de la carte B04 ont confirmé la continuité de toutes les liaisons, l’absence de court-circuit, la conformité de l’écartement des capteurs centraux (< 20 mm) et le fonctionnement des quatre voies optiques et de l’acquisition ADS1115. Les essais de recentrage et d’asservissement ont permis d’affiner le programme. La vidéo montre un essai de déplacement sur une piste noire avec passage d’une courbe ; la validation exhaustive du suivi autonome reste à finaliser.',
+      learnings: [
+        'Relier le comportement physique d’un capteur au dimensionnement électrique et au traitement numérique.',
+        'Vérifier un circuit imprimé fabriqué par des mesures, et non uniquement à partir du schéma.',
+        'Comprendre les interactions entre acquisition, algorithme de trajectoire, consignes de vitesse et commande des moteurs.',
+        'Distinguer validation d’un sous-système et validation complète du robot.',
+      ],
+      note: 'Projet réalisé en binôme. La photo et la vidéo montrent le robot réel ; les autres visuels sont des extraits ciblés du compte rendu SAE3. La mise au point du suivi et de l’asservissement se poursuit.'
+    }
+  },
+  {
     id: 'robsen-f4-firmware',
     title: "Rob’SEN-F4 — Firmware STM32F411",
     category: 'Systèmes embarqués & firmware',

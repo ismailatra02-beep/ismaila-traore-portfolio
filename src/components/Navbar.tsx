@@ -35,6 +35,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
     { label: 'Accueil', href: '#hero' },
     { label: 'Projets', href: '#projects' },
     { label: 'Compétences', href: '#skills' },
+    { label: 'Expériences', href: '#experiences' },
     { label: 'À propos', href: '#about' },
     { label: 'Parcours', href: '#journey' },
     { label: 'Résultats', href: '#transcripts' },
@@ -86,12 +87,12 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Navigation principale" className="hidden lg:flex items-center gap-1 xl:gap-2">
+        <nav aria-label="Navigation principale" className="hidden xl:flex items-center gap-0 2xl:gap-1">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="px-3 py-1.5 text-xs xl:text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#111927]/60 rounded-md transition-all duration-150"
+              className="px-2 py-1.5 text-xs 2xl:text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#111927]/60 rounded-md transition-all duration-150"
             >
               {link.label}
             </a>
@@ -120,7 +121,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <button
             onClick={onOpenResume}
             className="px-2.5 py-1.5 text-xs font-mono text-[#22D3EE] bg-[#111927] border border-[#168FFF]/40 rounded-md sm:hidden"
@@ -145,7 +146,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
       {mobileMenuOpen && (
         <div
           id="mobile-nav-drawer"
-          className="lg:hidden bg-[#080B12]/98 border-b border-[#1E293B] px-4 pt-3 pb-6 space-y-2 backdrop-blur-xl animate-in fade-in slide-in-from-top-4 duration-200"
+          className="xl:hidden bg-[#080B12]/98 border-b border-[#1E293B] px-4 pt-3 pb-6 space-y-2 backdrop-blur-xl animate-in fade-in slide-in-from-top-4 duration-200"
         >
           <div className="pb-2 border-b border-[#1E293B]/60 text-xs font-mono text-[#94A3B8]">
             NAVIGATION

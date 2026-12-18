@@ -1,3 +1,5 @@
+import { professionalExperiences } from './experiences';
+
 export const RESUME_PDF_URL = '/cv/CV_TRAORE_BUT3_GEII_ESE.pdf';
 export const RESUME_FILE_NAME = 'CV_TRAORE_BUT3_GEII_ESE.pdf';
 
@@ -38,27 +40,12 @@ export const resumeData = {
       value: 'NF C 14-100, NF C 15-100-7-722, NF C 18-510.',
     },
   ],
-  experiences: [
-    {
-      company: 'FCLEC — Gentilly',
-      role: 'Technicien électricien stagiaire',
-      date: 'Juin – août 2026',
-      bullets: [
-        'Étude d’une infrastructure IRVE collective de 88 places à Suresnes et travaux liés aux colonnes montantes.',
-        'Exploitation de plans AutoCAD, participation au dimensionnement des canalisations et au choix des protections et des matériels.',
-        'Réalisation de dérivations vers des points de charge ; participation à la pose de gaines, de chemins de câbles, de distributeurs, de disjoncteurs et de compteurs Linky.',
-      ],
-    },
-    {
-      company: 'Citeos (VINCI Energies)',
-      role: 'Stagiaire technicien électrotechnicien',
-      date: 'Mai – juin 2024 | 8 semaines',
-      bullets: [
-        'Participation aux interventions de maintenance et de déploiement sur les réseaux électriques et les systèmes d’éclairage public.',
-        'Lecture de schémas, aide au raccordement d’armoires électriques et au diagnostic de pannes sur le terrain.',
-      ],
-    },
-  ],
+  experiences: professionalExperiences.map((experience) => ({
+    company: experience.company,
+    role: experience.upcoming ? `${experience.role} (prévu)` : experience.role,
+    date: experience.date,
+    bullets: experience.bullets,
+  })),
   projects: [
     {
       title: 'Système d’acquisition multicapteur sur STM32',

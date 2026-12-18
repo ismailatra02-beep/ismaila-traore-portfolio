@@ -34,11 +34,12 @@ export function SelectedProjects() {
           </div>
         </div>
 
-        {/* 3 Large Responsive Project Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {/* Responsive project cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {projectsData.map((project, idx) => (
             <motion.div
               key={project.id}
+              className="h-full"
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}

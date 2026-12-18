@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { SelectedProjects } from './components/SelectedProjects';
 import { EntrepreneurshipSection } from './components/EntrepreneurshipSection';
 import { Skills } from './components/Skills';
+import { ProfessionalExperiences } from './components/ProfessionalExperiences';
 import { About } from './components/About';
 import { Journey } from './components/Journey';
 import { Transcripts } from './components/Transcripts';
@@ -28,6 +29,7 @@ export default function App() {
           <SelectedProjects />
           <EntrepreneurshipSection />
           <Skills />
+          <ProfessionalExperiences />
           <About />
           <Journey />
           <Transcripts />
