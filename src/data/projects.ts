@@ -252,9 +252,10 @@ export const projectsData: Project[] = [
     tagline: 'Écrire un programme en français sur PC, le compiler en bytecode et l’exécuter sur microcontrôleur',
     description: 'Projet personnel : un langage de programmation en français, un compilateur Python qui produit du bytecode, une machine virtuelle en C sur ATmega328P et un IDE de bureau pour écrire, compiler et téléverser.',
     fullDescription: 'RSLang permet d’écrire un programme avec des mots-clés en français (SI, TANTQ, ALLUMER, LIRE…), de le compiler sur PC en bytecode compact, puis de l’envoyer par liaison série à une carte qui l’exécute dans une machine virtuelle. Le projet couvre toute la chaîne : langage, compilateur, protocole de communication, firmware et interface.',
-    image: '/images/rslang-ide-cover.webp',
-    imageCaption: 'RobSEN IDE — capture réelle de l’interface',
+    image: '/images/logo-rslang.png',
+    imageCaption: 'Logo officiel de RSLang',
     imageFit: 'contain',
+    imageBackground: 'light',
     technologies: ['Python', 'Tkinter', 'C', 'ATmega328P', 'avr-gcc', 'Bytecode', 'UART', 'I²C', 'EEPROM', 'STM32'],
     features: [
       'Langage en français : SI / SINON, TANTQ, REPETE, variables et calculs',
@@ -342,6 +343,14 @@ ATTEND_MS 100
         { label: 'Liaison série', value: '115 200 bauds', detail: 'Trames AA 55 avec CRC8, blocs de 32 octets acquittés' },
         { label: 'Capteurs', value: 'ADC · ultrason · ADS1115 · VL53L0X', detail: 'Lecture directe ou via le bus I²C' },
         { label: 'Stockage', value: 'EEPROM', detail: 'Sauvegarde du programme et des variables' }
+      ],
+      evidence: [
+        {
+          image: '/images/rslang-ide-cover.webp',
+          alt: 'Capture réelle de l’interface RobSEN IDE',
+          caption: 'RobSEN IDE — capture réelle de l’interface à partir des sources récupérées',
+          wide: true
+        }
       ],
       result: 'Les sources ont été recompilées à partir de l’historique de développement : le firmware compile sans erreur avec avr-gcc, et le compilateur produit un bytecode cohérent avec la machine virtuelle (mêmes 31 instructions, sauts vérifiés). Le programme de démonstration ci-dessus se compile en 90 octets dans l’IDE. Les essais sur carte restent à documenter par des photos et des mesures.',
       learnings: [

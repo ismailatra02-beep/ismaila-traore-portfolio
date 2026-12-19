@@ -47,7 +47,7 @@ export function ProjectCard({ project, onSelect, featured = false }: ProjectCard
           referrerPolicy="no-referrer"
           loading="lazy"
           decoding="async"
-          className={`w-full h-full object-center group-hover:scale-105 transition-transform duration-500 ease-out ${project.imageFit === 'contain' ? 'object-contain bg-[#080B12] p-3' : 'object-cover'}`}
+          className={`w-full h-full object-center group-hover:scale-105 transition-transform duration-500 ease-out ${project.imageFit === 'contain' ? `object-contain p-3 ${project.imageBackground === 'light' ? 'bg-[#F5F7F9]' : 'bg-[#080B12]'}` : 'object-cover'}`}
         />
         )}
 

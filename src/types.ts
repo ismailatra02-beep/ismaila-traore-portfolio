@@ -36,6 +36,7 @@ export interface Project {
   image: string;
   imageCaption?: string;
   imageFit?: 'contain' | 'cover';
+  imageBackground?: 'light' | 'dark';
   technologies: string[];
   features: string[];
   architecture?: string[];

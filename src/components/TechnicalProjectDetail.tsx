@@ -151,7 +151,7 @@ export function TechnicalProjectDetail({ project, onClose, navigation }: Technic
               alt={`Illustration — ${project.title}`}
               loading="lazy"
               decoding="async"
-              className={`aspect-[4/3] h-full w-full ${project.imageFit === 'contain' ? 'object-contain bg-[#080B12] p-3' : 'object-cover'}`}
+              className={`aspect-[4/3] h-full w-full ${project.imageFit === 'contain' ? `object-contain p-3 ${project.imageBackground === 'light' ? 'bg-[#F5F7F9]' : 'bg-[#080B12]'}` : 'object-cover'}`}
             />
             {project.imageFit !== 'contain' && <div className="absolute inset-0 bg-gradient-to-t from-[#080B12]/80 via-transparent to-transparent" />}
             <div className="absolute bottom-3 left-3 rounded-md border border-white/10 bg-[#080B12]/80 px-2.5 py-1.5 text-[10px] font-mono text-[#A9B6C8] backdrop-blur-md">
