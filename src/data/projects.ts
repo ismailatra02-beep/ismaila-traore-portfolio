@@ -146,11 +146,10 @@ export const projectsData: Project[] = [
       ],
       evidence: [
         { image: '/images/fpga-rtl-adder.webp', alt: 'Vue RTL d’un additionneur 4 bits à quatre blocs FA', caption: 'Architecture RTL de l’additionneur 4 bits : quatre blocs FA et propagation de la retenue.' },
-        { image: '/images/fpga-divider-modelsim.webp', alt: 'Chronogramme ModelSim du diviseur de fréquence avec DIV égal à 6', caption: 'Simulation fonctionnelle du diviseur de fréquence pour DIV = 6 (400 ns).' },
-        { image: '/images/fpga-timequest.webp', alt: 'Rapport TimeQuest de l’analyse temporelle du projet DE10-Nano', caption: 'Analyse temporelle TimeQuest : les marges positives ne couvrent que les chemins contraints.' },
+        { image: '/images/fpga-divider-modelsim.webp', alt: 'Chronogramme ModelSim du diviseur de fréquence avec DIV égal à 6 : horloge, reset et sortie divisée', caption: 'Simulation ModelSim du diviseur de fréquence pour DIV = 6 : la sortie change d’état toutes les trois périodes d’horloge (extrait des 260 premières ns).', wide: true },
         { image: '/images/fpga-adc-rtl.webp', alt: 'Vue RTL du module adc_test reliant le contrôleur ADC et le pilote d’affichage', caption: 'Intégration de l’ADC et du pilote MF_display, avant l’extension aux boutons.' },
-        { image: '/images/fpga-de0.webp', alt: 'Carte DE0 physique avec LEDs et afficheur en fonctionnement', caption: 'Essais matériels sur la carte DE0 : montage réel utilisé pendant le TP.' },
-        { image: '/images/fpga-de10-shield.webp', alt: 'Carte DE10-Nano équipée du shield affichant 4094', caption: 'Essai réel du potentiomètre sur DE10-Nano : code numérique maximal observé 4094.' }
+        { image: '/images/fpga-de10-shield.webp', alt: 'Carte DE10-Nano équipée du shield affichant 4094', caption: 'Essai réel du potentiomètre sur DE10-Nano : code numérique maximal observé 4094.' },
+        { image: '/images/fpga-timequest.webp', alt: 'Rapport TimeQuest Hold Summary, modèle Slow 1100 mV −40 °C : marges de 0,526 ns et 1,416 ns', caption: 'Analyse temporelle TimeQuest (modèle Slow −40 °C, hold) : marges positives sur l’horloge 50 MHz et l’horloge 4 Hz ; seuls les chemins contraints sont couverts.', wide: true }
       ],
       result: 'Les additionneurs ont été vérifiés en simulation et lors des essais sur DE0. Sur DE10-Nano, l’incrémentation du compteur a été observée sur l’afficheur. Les relevés du potentiomètre (0888, 3978, 4094) montrent la variation de la chaîne d’acquisition et d’affichage, sans caractérisation métrologique complète. L’extension de commande des LED via S1, S2 et S3 a été synthétisée, mais les LED sont restées allumées lors des essais : la validation matérielle de cette extension n’est pas acquise. L’analyse TimeQuest reste partielle pour les interfaces externes et l’horloge très lente.',
       learnings: [

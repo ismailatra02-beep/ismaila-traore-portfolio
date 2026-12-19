@@ -19,6 +19,7 @@ export interface ProjectCaseStudy {
     image: string;
     alt: string;
     caption: string;
+    wide?: boolean;
   }>;
   result: string;
   learnings: string[];

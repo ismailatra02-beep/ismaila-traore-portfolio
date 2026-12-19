@@ -56,7 +56,7 @@ export const skillsData: SkillCategory[] = [
       'Logique combinatoire',
       'Conception structurelle',
       'Bancs de test',
-      'Carte DE0',
+      'DE0 / DE10-Nano',
     ],
     description:
       'Conception et vérification de blocs logiques en VHDL, de la fonction élémentaire à l’assemblage structurel.',
@@ -82,7 +82,7 @@ export const skillsData: SkillCategory[] = [
     skills: [
       'STM32CubeIDE',
       'VS Code',
-      'ModelSim / Quartus',
+      'ModelSim / Quartus II / TimeQuest',
       'PSIM',
       'GitHub',
     ],

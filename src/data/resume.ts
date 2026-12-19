@@ -97,7 +97,7 @@ export const resumeData = {
     },
     {
       title: 'Conception logique sur FPGA',
-      detail: 'Additionneur 4 bits en VHDL, simulation sous ModelSim et validation sur carte DE0 avec Quartus II.',
+      detail: 'VHDL sur DE0 et DE10-Nano : additionneurs, logique séquentielle, afficheurs via 74HC595, acquisition ADC 12 bits.',
     },
     {
       title: 'Système de tir laser — SAE BUT1',

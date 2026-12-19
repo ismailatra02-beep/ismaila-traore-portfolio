@@ -282,9 +282,9 @@ export function TechnicalProjectDetail({ project, onClose, navigation }: Technic
                 {study.evidence && (
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     {study.evidence.map((item, index) => (
-                      <figure key={item.image} className={`overflow-hidden rounded-xl border border-[#263447] bg-[#0E1420] ${index === 0 ? 'sm:col-span-2' : ''}`}>
+                      <figure key={item.image} className={`overflow-hidden rounded-xl border border-[#263447] bg-[#0E1420] ${index === 0 || item.wide ? 'sm:col-span-2' : ''}`}>
                         <a href={item.image} target="_blank" rel="noreferrer" aria-label={`Agrandir : ${item.caption}`}>
-                          <img src={item.image} alt={item.alt} loading="lazy" decoding="async" className="w-full bg-white object-contain p-2" />
+                          <img src={item.image} alt={item.alt} loading="lazy" decoding="async" className="mx-auto block h-auto w-auto max-w-full bg-white object-contain p-2" />
                         </a>
                         <figcaption className="p-3 text-xs leading-5 text-[#A9B6C8]">{item.caption}</figcaption>
                       </figure>
