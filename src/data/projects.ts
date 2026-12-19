@@ -98,6 +98,7 @@ export const projectsData: Project[] = [
   },
   {
     id: 'vhdl-ripple-adder',
+    githubUrl: 'https://github.com/ismailatra02-beep/ismaila-traore-portfolio/tree/main/projects/vhdl-fpga',
     title: 'Conception de systèmes numériques sur FPGA',
     category: 'Logique programmable & VHDL',
     tagline: 'De la logique combinatoire à une chaîne d’acquisition et d’affichage sur FPGA',
