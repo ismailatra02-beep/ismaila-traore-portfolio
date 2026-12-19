@@ -97,6 +97,73 @@ export const projectsData: Project[] = [
     }
   },
   {
+    id: 'vhdl-ripple-adder',
+    title: 'Conception de systèmes numériques sur FPGA',
+    category: 'Logique programmable & VHDL',
+    tagline: 'De la logique combinatoire à une chaîne d’acquisition et d’affichage sur FPGA',
+    description: 'Conception, simulation et implantation de circuits VHDL sur DE0 et DE10-Nano : additionneurs, logique séquentielle, pilotage d’afficheurs multiplexés et acquisition analogique.',
+    fullDescription: 'Travaux pratiques de BUT2 GEII, parcours Électronique et Systèmes Embarqués, menés en novembre et décembre 2026. La démarche associe modélisation matérielle, simulation fonctionnelle, synthèse, analyse temporelle, programmation du FPGA et essais sur carte.',
+    image: '/images/fpga-de0.webp',
+    imageCaption: 'Carte DE0 — photographie réelle pendant les essais',
+    imageFit: 'cover',
+    technologies: ['VHDL', 'Cyclone III', 'Cyclone V', 'Quartus II', 'ModelSim', 'TimeQuest', 'DE0', 'DE10-Nano', '74HC595', 'ADC 12 bits'],
+    features: [
+      'Additionneurs à propagation de retenue paramétrables et décodeur 7 segments',
+      'Bascules D, registres, compteurs et diviseurs de fréquence',
+      'Simulation fonctionnelle, synthèse et analyse des ressources RTL',
+      'Transmission série 16 bits et multiplexage de quatre afficheurs',
+      'Acquisition analogique et affichage des codes numériques sur DE10-Nano'
+    ],
+    status: 'Terminé',
+    date: '2026',
+    caseStudy: {
+      context: 'Travaux pratiques de conception numérique réalisés en BUT2 GEII à l’IUT d’Évry, de novembre à décembre 2026. La première partie porte sur les circuits combinatoires et séquentiels sur Cyclone III (DE0). La seconde prolonge ce travail par l’intégration d’un shield Arduino multifonction sur Cyclone V (DE10-Nano).',
+      objective: 'Concevoir des fonctions numériques réutilisables en VHDL, vérifier leur comportement par simulation, les implanter sur FPGA et intégrer une interface d’affichage ainsi qu’une chaîne d’acquisition analogique.',
+      role: 'J’ai écrit les descriptions VHDL et les bancs de test, analysé les schémas RTL et rapports de compilation, préparé le brochage et les contraintes temporelles, programmé les cartes et confronté les résultats attendus aux observations expérimentales.',
+      contributions: [
+        { title: 'Logique combinatoire', detail: 'Réalisation du demi-additionneur HA, de l’additionneur complet FA, de l’additionneur à propagation de retenue et du décodeur 7 segments. Étude d’une architecture paramétrable et réutilisation des composants.' },
+        { title: 'Logique séquentielle', detail: 'Conception d’une bascule D, de registres parallèle et à décalage, de compteurs modulo M et d’un diviseur de fréquence. Simulation du diviseur pour DIV = 6, puis utilisation de l’horloge de 50 MHz sur la DE0.' },
+        { title: 'Simulation, synthèse et analyse', detail: 'Vérification des vecteurs d’essai sous ModelSim ; lecture des vues RTL et des rapports de ressources sous Quartus II. Affectation des broches, programmation JTAG et analyse des marges temporelles avec TimeQuest.' },
+        { title: 'Pilotage du shield multifonction', detail: 'Étude des deux 74HC595 montés en cascade. Construction de trames série de 16 bits, génération des signaux DS, SHCP et STCP et balayage des quatre afficheurs à sept segments.' },
+        { title: 'Intégration du pilote décimal', detail: 'Assemblage des modules BCD_conv, Frame_builder et HC595_driver dans MF_display ; réalisation d’une enveloppe de test avec compteur de 0 à 9999 et observation de son incrémentation sur le shield.' },
+        { title: 'Acquisition analogique et diagnostic', detail: 'Intégration du contrôleur ADC 12 bits et raccordement du canal CH0 au pilote d’affichage. Essais de variation du potentiomètre puis ajout de comparateurs pour commander les LED à partir des boutons. L’absence de variation sur CH1 a orienté le diagnostic, sans résolution démontrée.' }
+      ],
+      flow: [
+        { label: 'Source numérique', detail: 'Compteur de test ou canal CH0 de l’ADC' },
+        { label: 'BCD_conv', detail: 'Conversion binaire vers BCD' },
+        { label: 'Frame_builder', detail: 'Sélection du chiffre et codage des segments' },
+        { label: 'HC595_driver', detail: 'Transmission série, décalage et validation de trame' },
+        { label: '2 × 74HC595', detail: 'Sorties parallèles du shield' },
+        { label: 'Afficheur', detail: 'Multiplexage de quatre chiffres' }
+      ],
+      technicalChoices: [
+        { label: 'Plateformes', value: 'DE0 / DE10-Nano', detail: 'Cyclone III et Cyclone V 5CSEBA6U23I7' },
+        { label: 'Horloge principale', value: '50 MHz · 20 ns', detail: 'Diviseur prévu pour un comptage à 4 Hz sur DE10-Nano' },
+        { label: 'Transmission', value: '16 bits · 2 × 74HC595', detail: 'DS (données), SHCP (décalage) et STCP (validation)' },
+        { label: 'Acquisition', value: 'LTC2308 · 12 bits', detail: 'Codes de 0 à 4095 ; canal CH0 pour le potentiomètre' },
+        { label: 'Ressources', value: '100 ALM · 60 registres', detail: 'Compilation complète de MF_display_test : environ 0,24 % des ALM disponibles' },
+        { label: 'Analyse temporelle', value: 'Setup +5,942 ns · hold +0,526 ns', detail: 'Horloge 50 MHz, modèle Slow −40 °C ; marges positives sur les chemins analysés, interfaces non intégralement contraintes' }
+      ],
+      evidence: [
+        { image: '/images/fpga-rtl-adder.webp', alt: 'Vue RTL d’un additionneur 4 bits à quatre blocs FA', caption: 'Architecture RTL de l’additionneur 4 bits : quatre blocs FA et propagation de la retenue.' },
+        { image: '/images/fpga-divider-modelsim.webp', alt: 'Chronogramme ModelSim du diviseur de fréquence avec DIV égal à 6', caption: 'Simulation fonctionnelle du diviseur de fréquence pour DIV = 6 (400 ns).' },
+        { image: '/images/fpga-timequest.webp', alt: 'Rapport TimeQuest de l’analyse temporelle du projet DE10-Nano', caption: 'Analyse temporelle TimeQuest : les marges positives ne couvrent que les chemins contraints.' },
+        { image: '/images/fpga-adc-rtl.webp', alt: 'Vue RTL du module adc_test reliant le contrôleur ADC et le pilote d’affichage', caption: 'Intégration de l’ADC et du pilote MF_display, avant l’extension aux boutons.' },
+        { image: '/images/fpga-de0.webp', alt: 'Carte DE0 physique avec LEDs et afficheur en fonctionnement', caption: 'Essais matériels sur la carte DE0 : montage réel utilisé pendant le TP.' },
+        { image: '/images/fpga-de10-shield.webp', alt: 'Carte DE10-Nano équipée du shield affichant 4094', caption: 'Essai réel du potentiomètre sur DE10-Nano : code numérique maximal observé 4094.' }
+      ],
+      result: 'Les additionneurs ont été vérifiés en simulation et lors des essais sur DE0. Sur DE10-Nano, l’incrémentation du compteur a été observée sur l’afficheur. Les relevés du potentiomètre (0888, 3978, 4094) montrent la variation de la chaîne d’acquisition et d’affichage, sans caractérisation métrologique complète. L’extension de commande des LED via S1, S2 et S3 a été synthétisée, mais les LED sont restées allumées lors des essais : la validation matérielle de cette extension n’est pas acquise. L’analyse TimeQuest reste partielle pour les interfaces externes et l’horloge très lente.',
+      learnings: [
+        'Concevoir un système numérique hiérarchique, à partir de composants matériels réutilisables.',
+        'Développer des bancs de test et interpréter les chronogrammes, les vues RTL et les rapports de ressources.',
+        'Comprendre les contraintes d’horloge, de synchronisation et de multiplexage dans une architecture FPGA.',
+        'Intégrer un périphérique externe, programmer une carte cible et diagnostiquer un écart entre simulation et essai réel.',
+        'Distinguer validation fonctionnelle, synthèse réussie, analyse temporelle et validation expérimentale.'
+      ],
+      note: 'Travaux pratiques terminés en décembre 2026 ; les résultats et les limites expérimentales sont issus des deux comptes rendus. Les photographies et captures présentées proviennent des travaux réalisés.'
+    }
+  },
+  {
     id: 'robsen-f4-firmware',
     title: "Rob’SEN-F4 — Firmware STM32F411",
     category: 'Systèmes embarqués & firmware',
@@ -176,90 +243,6 @@ export const projectsData: Project[] = [
         'Structurer un petit firmware pour pouvoir l’étendre sans tout réécrire.'
       ],
       note: "L’image de couverture est illustrative. Les informations techniques présentées ici correspondent au travail réalisé sur la cible STM32F411."
-    }
-  },
-  {
-    id: 'vhdl-ripple-adder',
-    title: 'Additionneur 4 bits sur FPGA en VHDL',
-    category: 'Logique programmable & VHDL',
-    tagline: 'Du demi-additionneur à une architecture structurale 4 bits',
-    description: "Conception en VHDL d’un demi-additionneur, d’un additionneur complet puis d’un additionneur 4 bits par association structurelle de quatre blocs FA.",
-    fullDescription: "Le projet m’a permis de passer d’une fonction logique élémentaire à une architecture hiérarchique complète, en validant chaque brique avec un banc de test avant de les assembler.",
-    image: '/images/project-fpga.webp',
-    technologies: ['VHDL', 'FPGA', 'DE0', 'Quartus II', 'ModelSim', 'Banc de test'],
-    features: [
-      'Demi-additionneur HA',
-      'Additionneur complet FA',
-      'Additionneur 4 bits à propagation de retenue',
-      'Description structurelle par instanciation de composants',
-      'Validation par bancs de test sous ModelSim, puis sur carte DE0 (Quartus II)'
-    ],
-    architecture: [
-      'HA : S = A XOR B, C = A AND B',
-      'Ripple_Adder : quatre blocs FA en cascade',
-      'Propagation de la retenue de l’entrée i3 jusqu’à la sortie c'
-    ],
-    status: 'Terminé',
-    date: '2026',
-    caseStudy: {
-      context: "Ce travail a été réalisé dans le cadre de l’apprentissage du VHDL et de la conception logique sur FPGA. L’intérêt n’était pas seulement d’obtenir une addition, mais de comprendre comment construire un circuit plus grand à partir de blocs simples déjà validés.",
-      objective: "Construire progressivement un additionneur 4 bits : d’abord un demi-additionneur, puis un additionneur complet, puis une architecture structurelle composée de quatre FA reliés par leurs retenues.",
-      role: "J’ai écrit les entités VHDL, préparé les bancs de test et vérifié le comportement logique des différentes briques avant leur assemblage.",
-      contributions: [
-        {
-          title: 'Demi-additionneur HA',
-          detail: "Implémentation d’un bloc à deux entrées i1/i2 avec une sortie somme s et une retenue c."
-        },
-        {
-          title: 'Banc de test du HA',
-          detail: "Validation des quatre combinaisons 00, 01, 10 et 11, appliquées successivement pendant 10 ns chacune."
-        },
-        {
-          title: 'Additionneur complet FA',
-          detail: "Utilisation du bloc d’addition complet comme brique réutilisable pour construire l’étage 4 bits."
-        },
-        {
-          title: 'Ripple_Adder 4 bits',
-          detail: "Instanciation de quatre FA (FA0 à FA3) avec propagation de la retenue entre chaque étage."
-        }
-      ],
-      flow: [
-        { label: 'i1 / i2', detail: 'Deux mots de 4 bits' },
-        { label: 'FA0', detail: 'Bit 0 + retenue i3' },
-        { label: 'FA1', detail: 'Propagation c1' },
-        { label: 'FA2', detail: 'Propagation c2' },
-        { label: 'FA3', detail: 'Bit 3 + propagation c3' },
-        { label: 's / c', detail: 'Somme 4 bits + retenue finale' }
-      ],
-      technicalChoices: [
-        {
-          label: 'Description',
-          value: 'VHDL structurel',
-          detail: 'Assemblage de composants'
-        },
-        {
-          label: 'Entrées',
-          value: 'i1, i2 : 4 bits',
-          detail: 'Vecteurs std_logic_vector'
-        },
-        {
-          label: 'Retenue',
-          value: 'i3 → c1 → c2 → c3 → c',
-          detail: 'Propagation de retenue (ripple carry)'
-        },
-        {
-          label: 'Carte FPGA',
-          value: 'DE0',
-          detail: 'Synthèse et implantation sous Quartus II'
-        }
-      ],
-      result: "Les blocs élémentaires sont validés par simulation, puis réutilisés dans l’architecture 4 bits. Le projet montre surtout la logique de conception hiérarchique : vérifier une brique simple, puis l’intégrer dans un circuit plus complet.",
-      learnings: [
-        'Écrire un banc de test simple et systématique.',
-        'Comprendre la différence entre description comportementale et structurelle.',
-        'Visualiser la propagation d’une retenue dans une chaîne d’additionneurs.'
-      ],
-      note: "La couverture FPGA sert d’illustration visuelle ; le contenu de la fiche décrit le travail VHDL réellement réalisé."
     }
   },
   {
