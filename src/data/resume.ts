@@ -88,7 +88,7 @@ export const resumeData = {
     {
       title: 'RSLang — programmer un microcontrôleur en français',
       detail:
-        'Langage en français et IDE Python/Tkinter pour programmer des cartes Arduino, STM32 et ESP32 par liaison série.',
+        'Compilateur Python vers bytecode, machine virtuelle en C sur ATmega328P, liaison série avec CRC8, IDE Tkinter.',
     },
     {
       title: 'Robot autonome suiveur de ligne',

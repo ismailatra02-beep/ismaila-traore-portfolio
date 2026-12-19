@@ -247,86 +247,111 @@ export const projectsData: Project[] = [
   },
   {
     id: 'rslang-robsen-ide',
-    title: "RSLang — IDE pour cartes embarquées",
+    title: 'RSLang — langage en français, compilateur et machine virtuelle',
     category: 'Outils embarqués & développement',
-    tagline: 'Un langage simple et une interface PC pour piloter des cartes',
-    description: "Développement de RSLang, un langage de programmation en français, et d’un IDE de bureau permettant d’écrire des instructions simples puis de les envoyer vers des cartes Arduino, STM32 et ESP32.",
-    fullDescription: "RSLang est un projet personnel autour de la programmation de cartes embarquées. L’idée est de rendre certaines manipulations matérielles plus directes grâce à une syntaxe dédiée et une interface PC qui centralise l’écriture, l’envoi et le retour des commandes.",
-    image: '/images/project-rslang.svg',
+    tagline: 'Écrire un programme en français sur PC, le compiler en bytecode et l’exécuter sur microcontrôleur',
+    description: 'Projet personnel : un langage de programmation en français, un compilateur Python qui produit du bytecode, une machine virtuelle en C sur ATmega328P et un IDE de bureau pour écrire, compiler et téléverser.',
+    fullDescription: 'RSLang permet d’écrire un programme avec des mots-clés en français (SI, TANTQ, ALLUMER, LIRE…), de le compiler sur PC en bytecode compact, puis de l’envoyer par liaison série à une carte qui l’exécute dans une machine virtuelle. Le projet couvre toute la chaîne : langage, compilateur, protocole de communication, firmware et interface.',
+    image: '/images/rslang-ide-cover.webp',
+    imageCaption: 'RobSEN IDE — capture réelle de l’interface',
     imageFit: 'contain',
-    technologies: ['RSLang', 'Python', 'Tkinter', 'Arduino', 'STM32', 'ESP32'],
+    technologies: ['Python', 'Tkinter', 'C', 'ATmega328P', 'avr-gcc', 'Bytecode', 'UART', 'I²C', 'EEPROM', 'STM32'],
     features: [
-      'Syntaxes dédiées aux entrées/sorties',
-      'Lecture de valeurs analogiques et numériques',
-      'Commandes PWM et capteur ultrason',
-      'IDE de bureau avec console série',
-      'Communication avec plusieurs familles de cartes'
+      'Langage en français : SI / SINON, TANTQ, REPETE, variables et calculs',
+      'Compilateur Python : lexer, parser, arbre syntaxique et génération de bytecode',
+      'Machine virtuelle en C sur ATmega328P : 31 instructions',
+      'Protocole série en trames avec CRC8 et téléversement acquitté',
+      'IDE Tkinter : coloration, mise en forme des blocs, compilation et téléversement'
     ],
     architecture: [
-      'PC : IDE Tkinter + interprétation des commandes',
-      'Liaison série : échange avec le firmware de la carte',
-      'Cibles : Arduino Uno, STM32 et ESP32'
+      'PC : éditeur RSLang → lexer → parser → générateur de bytecode',
+      'Liaison série : trames AA 55, CRC8, blocs de 32 octets acquittés',
+      'Carte : machine virtuelle qui exécute le bytecode et pilote les périphériques'
     ],
     status: 'En cours',
-    date: '2026',
+    date: '2025–2026',
+    codeSnippet: {
+      language: 'RSLang → bytecode',
+      filename: 'demo.rsl',
+      code: `# Extrait du programme
+MESURE = LIRE A0
+SI MESURE > SEUIL
+    ALLUMER LED
+SINON
+    ETEINDRE LED
+FINSI
+N = N + 1
+ATTEND_MS 100
+
+# Bytecode produit par le compilateur
+0C 01 00        VSET_ADC  MESURE <- A0
+10 01 02 00     CMP_VV    MESURE > SEUIL
+07 18 00        JZ        -> 0x0018 (SINON)
+01 0D 01        SET       D13 = 1
+08 1B 00        JUMP      -> 0x001B (FINSI)
+01 0D 00        SET       D13 = 0
+12 02 02 01 00  VADD_VI   N <- N + 1
+03 64 00        DELAY_MS  100`
+    },
     caseStudy: {
-      context: "Ce projet est né de mes essais autour des cartes embarquées. Au lieu de répéter les mêmes manipulations depuis plusieurs outils, j’ai commencé à construire un petit langage et une interface qui regroupent les commandes utiles dans un même environnement.",
-      objective: "Pouvoir écrire une instruction simple côté PC, l’interpréter, puis la transmettre à la carte afin de piloter ou lire un périphérique sans modifier toute l’interface à chaque nouvelle fonction.",
-      role: "Je développe la syntaxe de RSLang, l’interface Tkinter et la logique d’échange série avec les firmwares des différentes cartes.",
+      context: 'Projet personnel commencé en novembre 2025. L’objectif est de rendre la programmation de cartes plus directe : écrire quelques lignes en français, puis les exécuter sur la carte sans recompiler ni reflasher le firmware à chaque modification.',
+      objective: 'Construire toute la chaîne d’un petit langage embarqué : une syntaxe lisible, un compilateur vers un bytecode compact, un protocole de transfert fiable et une machine virtuelle capable de piloter les entrées, sorties et capteurs de la carte.',
+      role: 'Projet réalisé seul : conception du langage, écriture du compilateur et de l’IDE en Python, développement du firmware et de la machine virtuelle en C, définition du protocole série.',
       contributions: [
         {
-          title: 'Syntaxe RSLang',
-          detail: "Ajout de commandes comme PE/PS, LIRE, SI, TANTQ, PWM et USONIC pour couvrir des usages courants."
+          title: 'Langage en français',
+          detail: 'Déclarations de broches et de variables (PE, PS, PA, PV), structures SI / SINON / FINSI, TANTQ / FTANQ et REPETE / FINREPETE, actions ALLUMER, ETEINDRE, PWM, LIRE, ATTEND_MS, MESURE_US, ainsi que des commandes I²C, ADS1115, VL53 et de sauvegarde en EEPROM. Variables entières sur 16 bits avec +, −, × et ÷.'
+        },
+        {
+          title: 'Compilateur vers bytecode',
+          detail: 'Analyse lexicale, analyse syntaxique vers un arbre (AST), puis génération de bytecode avec calcul des adresses de saut pour les conditions et les boucles.'
+        },
+        {
+          title: 'Machine virtuelle sur ATmega328P',
+          detail: 'Interpréteur en C, compilé avec avr-gcc : programme de 256 octets maximum, 64 variables 16 bits, 31 instructions (GPIO, PWM, ADC, ultrason, calcul, comparaisons, sauts, I²C, EEPROM). Une instruction peut aussi être exécutée directement depuis le PC, sans téléverser de programme.'
+        },
+        {
+          title: 'Pilotes de périphériques',
+          detail: 'Modules C dédiés pour l’UART, le GPIO, la PWM, l’ADC, la mesure ultrason, le bus I²C, le convertisseur ADS1115, le capteur de distance VL53L0X et l’EEPROM, qui conserve le programme et les variables.'
+        },
+        {
+          title: 'Protocole série',
+          detail: 'Trames commençant par AA 55, avec type, longueur et contrôle CRC8. Le programme est envoyé par blocs de 32 octets numérotés et acquittés, avec reprise en cas d’absence de réponse. Une authentification par défi-réponse protège le téléversement (version de démonstration).'
         },
         {
           title: 'IDE de bureau',
-          detail: "Création d’une interface Tkinter avec zone de travail et console pour envoyer les instructions et observer les réponses."
+          detail: 'Interface Tkinter avec numéros de ligne, coloration des mots-clés, mise en forme automatique des blocs, choix du port série, compilation, téléversement et moniteur série.'
         },
         {
-          title: 'Shell pour Arduino Uno',
-          detail: "Mise en place de commandes série telles que SET, GET, AREAD, PARLE et USONIC."
-        },
-        {
-          title: 'Ouverture multi-cartes',
-          detail: "Le projet est pensé pour conserver une logique commune entre Arduino Uno, STM32 et ESP32 tout en adaptant le firmware cible."
+          title: 'Première version en C et STM32',
+          detail: 'Une première version du lexer et du parser écrite en C, avec une correspondance entre broches logiques (PD, PAE, PWM…) et broches physiques d’un STM32F103, ainsi qu’un shell série pour Arduino Uno.'
         }
       ],
       flow: [
-        { label: 'RSLang', detail: 'Instruction écrite dans l’IDE' },
-        { label: 'Analyse', detail: 'Interprétation de la commande' },
-        { label: 'Série', detail: 'Transmission vers la carte' },
-        { label: 'Firmware', detail: 'Exécution sur la cible' },
-        { label: 'Retour', detail: 'Valeur ou état renvoyé à l’IDE' }
+        { label: 'Code RSLang', detail: 'Écrit en français dans l’IDE' },
+        { label: 'Lexer + parser', detail: 'Arbre syntaxique' },
+        { label: 'Bytecode', detail: 'Instructions et sauts calculés' },
+        { label: 'Trames série', detail: 'AA 55 · CRC8 · blocs acquittés' },
+        { label: 'VM ATmega328P', detail: 'Exécution et pilotage des périphériques' },
+        { label: 'Retour PC', detail: 'Messages et valeurs affichés' }
       ],
       technicalChoices: [
-        {
-          label: 'Interface PC',
-          value: 'Python / Tkinter',
-          detail: 'Application de bureau légère'
-        },
-        {
-          label: 'Communication',
-          value: 'Port série',
-          detail: 'Échanges commande / réponse'
-        },
-        {
-          label: 'Arduino Uno',
-          value: '115 200 bauds',
-          detail: 'Configuration du shell série'
-        },
-        {
-          label: 'Cibles',
-          value: 'UNO · STM32 · ESP32',
-          detail: 'Architecture prévue pour plusieurs cartes'
-        }
+        { label: 'Interface PC', value: 'Python · Tkinter · pyserial', detail: 'Éditeur, compilateur et téléversement' },
+        { label: 'Firmware', value: 'C · avr-gcc · ATmega328P', detail: 'Environ 10,4 Ko de mémoire programme sur 32 Ko et 1,3 Ko de RAM sur 2 Ko' },
+        { label: 'Machine virtuelle', value: '31 instructions', detail: 'Programme de 256 octets maximum, 64 variables 16 bits' },
+        { label: 'Liaison série', value: '115 200 bauds', detail: 'Trames AA 55 avec CRC8, blocs de 32 octets acquittés' },
+        { label: 'Capteurs', value: 'ADC · ultrason · ADS1115 · VL53L0X', detail: 'Lecture directe ou via le bus I²C' },
+        { label: 'Stockage', value: 'EEPROM', detail: 'Sauvegarde du programme et des variables' }
       ],
-      result: "Le projet dispose déjà d’une base utilisable : une syntaxe dédiée, un IDE de bureau et un shell de commandes pour Arduino Uno. Je poursuis son évolution pour rendre le langage plus cohérent et étendre progressivement le support des cartes.",
+      result: 'Les sources ont été recompilées à partir de l’historique de développement : le firmware compile sans erreur avec avr-gcc, et le compilateur produit un bytecode cohérent avec la machine virtuelle (mêmes 31 instructions, sauts vérifiés). Le programme de démonstration ci-dessus se compile en 90 octets dans l’IDE. Les essais sur carte restent à documenter par des photos et des mesures.',
       learnings: [
-        'Concevoir une petite grammaire orientée vers un usage matériel concret.',
-        'Faire dialoguer une application PC et un firmware embarqué.',
-        'Penser l’architecture d’un outil pour qu’il puisse évoluer vers plusieurs cibles.'
+        'Concevoir un langage complet : syntaxe, analyse, arbre syntaxique et génération de code.',
+        'Écrire une machine virtuelle compacte pour un microcontrôleur aux ressources limitées.',
+        'Fiabiliser une liaison série avec des trames, un CRC et des accusés de réception.',
+        'Développer des pilotes C pour plusieurs périphériques et bus (UART, I²C, ADC, PWM, EEPROM).',
+        'Faire évoluer un outil de bout en bout, de l’interface PC jusqu’au firmware.'
       ],
-      note: "Projet en cours : la fiche distingue volontairement ce qui fonctionne déjà de ce qui reste à développer."
+      note: 'Projet en cours. Limites actuelles : REPETE est déroulé à la compilation, ce qui consomme de la place dans les 256 octets de programme, et l’authentification est une version de démonstration. La capture de l’IDE a été réalisée à partir des sources récupérées.'
     }
   },
   {
