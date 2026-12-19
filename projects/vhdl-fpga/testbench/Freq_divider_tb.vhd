@@ -29,4 +29,22 @@ begin
     -- Reset actif au demarrage, relache a 15 ns
     reset <= '1' after 15 ns;
 
+    -- Verification automatique (ajoutee pour les tests) :
+    -- avec DIV = 6 et une horloge de 20 ns, la sortie doit avoir une periode de 120 ns.
+    check : process
+        variable t_prev : time;
+    begin
+        wait until rising_edge(clk_out);
+        t_prev := now;
+        for k in 1 to 3 loop
+            wait until rising_edge(clk_out);
+            assert now - t_prev = 120 ns
+                report "Periode de clk_out incorrecte : " & time'image(now - t_prev)
+                severity failure;
+            t_prev := now;
+        end loop;
+        report "Diviseur DIV = 6 conforme : periode de 120 ns" severity note;
+        wait;
+    end process check;
+
 end sim;

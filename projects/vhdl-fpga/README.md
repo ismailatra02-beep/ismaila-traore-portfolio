@@ -1,5 +1,7 @@
 # Conception de systèmes numériques sur FPGA
 
+[![Tests VHDL](https://github.com/ismailatra02-beep/ismaila-traore-portfolio/actions/workflows/vhdl-tests.yml/badge.svg)](https://github.com/ismailatra02-beep/ismaila-traore-portfolio/actions/workflows/vhdl-tests.yml)
+
 Projet pédagogique de BUT2 GEII, parcours Électronique et Systèmes Embarqués, IUT d'Évry-Val-d'Essonne — Ismaila TRAORE, novembre–décembre 2026.
 
 [Présentation du projet et résultats expérimentaux sur le portfolio](https://ismaila-traore.vercel.app/#projet-vhdl-ripple-adder)
@@ -22,12 +24,13 @@ Concevoir, simuler et intégrer des circuits numériques sur FPGA : des addition
 - `testbench/` : bancs de test consacrés aux additionneurs, au diviseur, aux trames BCD et à la transmission série.
 - `boards/` : entités de démonstration et affectations de broches pour les deux cartes.
 - `simulate.do` : script ModelSim de compilation et de lancement du premier banc de test.
+- `run_tests.sh` : compilation complète et exécution automatique des bancs de test avec GHDL.
 
 ## Provenance et état de validation
 
 Les fichiers `rtl/pack.vhd`, `rtl/SSD.vhd`, `rtl/Freq_divider.vhd`, `testbench/Freq_divider_tb.vhd`, `boards/de0/DE0_IO_debug.vhd` et `boards/de10-nano/DE10_Nano_Shield_Pins.qsf` ont été récupérés des fichiers conservés lors du TP. L'extrait de brochage DE0 est adapté du fichier QSF utilisé pendant les travaux.
 
-Les autres descriptions et les nouveaux bancs de test sont **des reconstitutions documentées à partir des interfaces, architectures et vecteurs d'essai du compte rendu**, et non des copies exactes des sources historiques du projet Quartus. Ils n'ont pas fait l'objet d'une nouvelle compilation ModelSim/Quartus ni d'un nouvel essai physique lors de la préparation de ce dépôt. Les résultats expérimentaux visibles sur le portfolio concernent exclusivement les manipulations effectuées pendant le TP.
+Les autres descriptions et les nouveaux bancs de test sont **des reconstitutions documentées à partir des interfaces, architectures et vecteurs d'essai du compte rendu**, et non des copies exactes des sources historiques du projet Quartus. Ils n'ont pas fait l'objet d'une nouvelle compilation ModelSim/Quartus ni d'un nouvel essai physique lors de la préparation de ce dépôt. En revanche, l'ensemble du code est compilé et simulé automatiquement avec GHDL (voir « Tests automatiques »). Les résultats expérimentaux visibles sur le portfolio concernent exclusivement les manipulations effectuées pendant le TP.
 
 Le contrôleur ADC fourni dans le cadre du TP et les comptes rendus complets ne sont pas redistribués ici. L'extension ADC/boutons n'est donc pas incluse. La commande des LED à partir des boutons n'a pas été validée sur la carte.
 
@@ -73,6 +76,22 @@ run 6 us
 | BCD et trames | 2026 → A401, C002, A404, 8208 |
 | 74HC595 | 16 fronts de décalage et une validation pour A404 |
 
+## Tests automatiques
+
+Le script `run_tests.sh` compile les 23 fichiers avec GHDL, élabore les quatre entités de démonstration et exécute les bancs de test. Chaque banc vérifie ses résultats par des assertions : une valeur incorrecte arrête le test en erreur.
+
+```bash
+cd projects/vhdl-fpga
+./run_tests.sh              # VHDL-93
+GHDL_STD=08 ./run_tests.sh  # VHDL-2008
+```
+
+Le même script est exécuté par GitHub Actions à chaque modification du dossier, en VHDL-93 et VHDL-2008 (badge en haut de cette page). Le banc `Freq_divider_tb` d'origine a été complété par une vérification automatique de la période de sortie (120 ns).
+
+Les composants sont instanciés directement par leur entité (`entity work.FA`, `entity work.HA`), ce qui garantit la même liaison sous ModelSim, Quartus et GHDL.
+
+Cette simulation valide le comportement logique décrit dans les bancs de test. Elle ne remplace ni la compilation Quartus, ni l'analyse temporelle, ni les essais sur carte.
+
 ## Intégration matérielle
 
 Dans Quartus, définir le FPGA cible, ajouter les fichiers RTL nécessaires puis choisir l'entité de niveau supérieur correspondant à l'essai : `Ripple_Adder_test` ou `Seq_test` sur DE0 ; `MF_display_test` sur DE10-Nano. Adapter les affectations QSF aux ports réellement utilisés. Le shield est piloté par DS = Arduino D8, SHCP = D7 et STCP = D4. Vérifier la révision de carte, le brochage et les niveaux logiques avant toute programmation.
@@ -81,6 +100,6 @@ Le fichier SDC fourni définit uniquement l'horloge principale de 50 MHz. Les in
 
 ## Perspectives
 
-- Recompiler les fichiers reconstitués et automatiser les tests.
+- Recompiler les fichiers reconstitués sous Quartus et refaire les essais sur carte.
 - Préférer une validation d'horloge (clock enable) à une horloge très lente générée dans le FPGA pour une nouvelle version.
 - Achever le diagnostic d'acquisition analogique et des boutons.

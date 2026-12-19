@@ -9,7 +9,7 @@ end FA;
 architecture structural of FA is
     signal sum1, carry1, carry2 : std_logic;
 begin
-    HA1 : HA port map (i1 => i1, i2 => i2, s => sum1, c => carry1);
-    HA2 : HA port map (i1 => sum1, i2 => i3, s => s, c => carry2);
+    HA1 : entity work.HA port map (i1 => i1, i2 => i2, s => sum1, c => carry1);
+    HA2 : entity work.HA port map (i1 => sum1, i2 => i3, s => s, c => carry2);
     c <= carry1 or carry2;
 end structural;

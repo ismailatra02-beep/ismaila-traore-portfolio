@@ -18,7 +18,7 @@ begin
     assert N > 0 report "N doit etre strictement positif" severity failure;
     carry(0) <= i3;
     gen : for k in 0 to N-1 generate
-        U : FA port map (
+        U : entity work.FA port map (
             i1 => i1(k), i2 => i2(k), i3 => carry(k),
             s => s(k), c => carry(k+1)
         );

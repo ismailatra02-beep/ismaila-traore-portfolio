@@ -1,0 +1,29 @@
+name: Tests VHDL
+
+on:
+  push:
+    paths:
+      - 'projects/vhdl-fpga/**'
+      - '.github/workflows/vhdl-tests.yml'
+  pull_request:
+    paths:
+      - 'projects/vhdl-fpga/**'
+  workflow_dispatch:
+
+jobs:
+  ghdl:
+    name: Simulation GHDL (VHDL-${{ matrix.std }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        std: ['93', '08']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer GHDL
+        run: sudo apt-get update -q && sudo apt-get install -y -q ghdl
+      - name: Compiler et lancer les bancs de test
+        working-directory: projects/vhdl-fpga
+        env:
+          GHDL_STD: ${{ matrix.std }}
+        run: ./run_tests.sh
